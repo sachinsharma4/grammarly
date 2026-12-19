@@ -61,12 +61,8 @@
       caret-color: #2563eb;
       min-height: 60vh;
     }
-    .cm-focused {
-      outline: none !important;
-    }
-    .cm-gutters {
-      display: none !important;
-    }
+    .cm-focused { outline: none !important; }
+    .cm-gutters { display: none !important; }
 
     /* Explicit Word Wrap States */
     #editor-container {
@@ -74,32 +70,23 @@
       max-width: 100%;
       overflow: hidden;
     }
-    #editor-container.wrap-on .cm-scroller {
-      overflow-x: hidden !important;
-    }
+    #editor-container.wrap-on .cm-scroller { overflow-x: hidden !important; }
     #editor-container.wrap-on .cm-content {
       white-space: pre-wrap !important;
       word-break: break-word !important;
       overflow-wrap: anywhere !important;
       max-width: 100% !important;
     }
-    #editor-container.wrap-on .cm-line {
-      white-space: pre-wrap !important;
-    }
-    #editor-container.wrap-off .cm-scroller {
-      overflow-x: auto !important;
-    }
+    #editor-container.wrap-on .cm-line { white-space: pre-wrap !important; }
+    #editor-container.wrap-off .cm-scroller { overflow-x: auto !important; }
     #editor-container.wrap-off .cm-content {
       white-space: pre !important;
       width: max-content !important;
       min-width: 100% !important;
       max-width: none !important;
     }
-    #editor-container.wrap-off .cm-line {
-      white-space: pre !important;
-    }
+    #editor-container.wrap-off .cm-line { white-space: pre !important; }
 
-    /* Dark mode adjustments for CodeMirror */
     .dark .cm-content { color: #e2e8f0; }
     .dark .cm-cursor { border-left-color: #60a5fa !important; }
     .dark .cm-selectionBackground, .dark ::selection {
@@ -117,12 +104,8 @@
       cursor: pointer;
       transition: background-color 0.15s ease;
     }
-    .pf-underline-red:hover, .pf-underline-red:active {
-      background-color: rgba(239, 68, 68, 0.2);
-    }
-    .dark .pf-underline-red {
-      background-color: rgba(239, 68, 68, 0.15);
-    }
+    .pf-underline-red:hover, .pf-underline-red:active { background-color: rgba(239, 68, 68, 0.2); }
+    .dark .pf-underline-red { background-color: rgba(239, 68, 68, 0.15); }
 
     .pf-underline-blue {
       text-decoration: underline wavy #3b82f6 !important;
@@ -134,42 +117,39 @@
       cursor: pointer;
       transition: background-color 0.15s ease;
     }
-    .pf-underline-blue:hover, .pf-underline-blue:active {
-      background-color: rgba(59, 130, 246, 0.2);
-    }
-    .dark .pf-underline-blue {
-      background-color: rgba(59, 130, 246, 0.16);
-    }
+    .pf-underline-blue:hover, .pf-underline-blue:active { background-color: rgba(59, 130, 246, 0.2); }
+    .dark .pf-underline-blue { background-color: rgba(59, 130, 246, 0.16); }
 
-    /* Drawer animation */
-    #sidebar-drawer {
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    /* Green = Tier 3 creative rewrite (sentence-wide, drawn lower so it never hides red/blue marks) */
+    .pf-underline-green {
+      text-decoration: underline wavy #22c55e !important;
+      text-decoration-skip-ink: none;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 8px;
+      background-color: rgba(34, 197, 94, 0.05);
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
     }
-    #drawer-backdrop {
-      transition: opacity 0.25s ease;
-    }
+    .pf-underline-green:hover, .pf-underline-green:active { background-color: rgba(34, 197, 94, 0.16); }
+    .dark .pf-underline-green { background-color: rgba(34, 197, 94, 0.1); }
 
-    /* Hide scrollbar on filter bar */
+    #sidebar-drawer { transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+    #drawer-backdrop { transition: opacity 0.25s ease; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Tooltip Popover animation */
     @keyframes popIn {
       from { opacity: 0; transform: translateY(6px) scale(0.97); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
-    .popover-animate {
-      animation: popIn 0.16s ease-out forwards;
-    }
+    .popover-animate { animation: popIn 0.16s ease-out forwards; }
 
-    /* Toast animation */
     @keyframes slideUp {
       from { opacity: 0; transform: translate(-50%, 16px); }
       to { opacity: 1; transform: translate(-50%, 0); }
     }
-    .toast-animate {
-      animation: slideUp 0.2s ease-out forwards;
-    }
+    .toast-animate { animation: slideUp 0.2s ease-out forwards; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 h-screen flex flex-col overflow-hidden">
@@ -177,14 +157,11 @@
   <!-- Top Header -->
   <header class="h-14 shrink-0 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800 px-3 sm:px-4 flex items-center justify-between z-30">
     <div class="flex items-center gap-2.5">
-      <!-- Hamburger Menu (mobile/tablet) -->
       <button id="menu-toggle-btn" class="lg:hidden p-2 -ml-1 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition" aria-label="Open menu">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
         </svg>
       </button>
-
-      <!-- Logo & Title -->
       <div class="flex items-center gap-2">
         <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center shadow-sm">
           <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
@@ -195,15 +172,12 @@
       </div>
     </div>
 
-    <!-- Center/Right Status & Undo/Redo -->
     <div class="flex items-center gap-1.5 sm:gap-2">
-      <!-- Engine Status Pill -->
       <div id="status-pill" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800">
         <span id="status-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
         <span id="status-text" class="hidden sm:inline">Ready</span>
       </div>
 
-      <!-- Undo / Redo -->
       <div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-xl p-0.5">
         <button id="btn-undo" title="Undo" class="p-1.5 rounded-lg hover:bg-white dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -221,13 +195,10 @@
 
   <!-- Main Workspace Container -->
   <div class="flex-1 flex overflow-hidden relative">
-
-    <!-- Mobile Drawer Backdrop -->
     <div id="drawer-backdrop" class="fixed inset-0 bg-slate-900/40 backdrop-blur-[1px] z-40 opacity-0 pointer-events-none lg:hidden"></div>
 
-    <!-- Left Slide-Out Drawer (Pinned on Desktop) -->
+    <!-- Left Slide-Out Drawer -->
     <aside id="sidebar-drawer" class="fixed lg:static inset-y-0 left-0 w-[300px] max-w-[85vw] bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 z-50 lg:z-10 transform -translate-x-full lg:translate-x-0 flex flex-col overflow-hidden shadow-2xl lg:shadow-none">
-      <!-- Drawer Mobile Header -->
       <div class="lg:hidden h-14 px-4 flex items-center justify-between border-b border-slate-200 dark:border-slate-800 shrink-0">
         <span class="font-semibold text-sm text-slate-700 dark:text-slate-200">Studio Controls</span>
         <button id="drawer-close-btn" class="p-2 -mr-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
@@ -237,7 +208,6 @@
         </button>
       </div>
 
-      <!-- Scrollable Drawer Content -->
       <div class="flex-1 overflow-y-auto p-4 space-y-5">
 
         <!-- Document Stats Card -->
@@ -266,47 +236,111 @@
               <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
               <span id="stat-blue">0</span> Style
             </span>
+            <span class="flex items-center gap-1.5 font-medium text-green-600 dark:text-green-400">
+              <span class="w-2.5 h-2.5 rounded-full bg-green-500"></span>
+              <span id="stat-green">0</span> Polish
+            </span>
           </div>
         </section>
 
-        <!-- Engine Controls -->
+        <!-- 3-Tier Engine Controls -->
         <section class="space-y-3">
-          <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Linting Engines</h3>
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">3-Tier Engines</h3>
+            <button id="btn-unload-ml" class="text-[11px] font-medium text-slate-500 hover:text-red-600 transition">Unload ML</button>
+          </div>
 
-          <label class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 cursor-pointer">
-            <div>
-              <div class="text-sm font-semibold flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-red-500"></span>
-                Spelling & Grammar
+          <!-- Tier 1: LingoTweaker WASM -->
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 space-y-2">
+            <label class="flex items-center justify-between cursor-pointer">
+              <div>
+                <div class="text-sm font-semibold flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-red-500"></span>
+                  Tier 1: LingoTweaker WASM
+                </div>
+                <div id="tier1-status" class="text-[11px] text-slate-500 dark:text-slate-400">Loading…</div>
               </div>
-              <div class="text-[11px] text-slate-500 dark:text-slate-400">Rule-based (regex), instant</div>
-            </div>
-            <input id="toggle-harper" type="checkbox" checked class="w-4 h-4 accent-red-500 rounded cursor-pointer">
-          </label>
+              <input id="toggle-tier1" type="checkbox" checked class="w-4 h-4 accent-red-500 rounded cursor-pointer">
+            </label>
+            <button id="btn-lingo-pack" class="w-full py-2 px-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-semibold transition">
+              Upload language pack (.pack.gz)
+            </button>
+            <input id="lingo-pack-input" type="file" multiple accept=".gz,.pack,application/gzip" class="hidden" />
+            <p class="text-[10px] text-slate-500 dark:text-slate-400 leading-snug">Download <b>en.pack.gz</b> from the LingoTweaker GitHub Releases page, then upload it here once. It is stored in this browser, so you won't need to upload it again. If you use the split packs, select the base pack and the models pack together.</p>
+          </div>
 
-          <label class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 cursor-pointer">
-            <div>
-              <div class="text-sm font-semibold flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-blue-500"></span>
-                Style & AI Grammar
+          <!-- Tier 2: GECToR ONNX -->
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 space-y-2">
+            <label class="flex items-center justify-between cursor-pointer">
+              <div>
+                <div class="text-sm font-semibold flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                  Tier 2: GECToR ONNX
+                </div>
+                <div id="gector-status" class="text-[11px] text-slate-500 dark:text-slate-400">Not loaded (surgical edit tagger)</div>
               </div>
-              <div class="text-[11px] text-slate-500 dark:text-slate-400">Academic style rules + AI model once loaded</div>
+              <input id="toggle-gector" type="checkbox" checked class="w-4 h-4 accent-amber-500 rounded cursor-pointer">
+            </label>
+            <select id="gector-preset" class="w-full py-1.5 px-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-medium">
+              <option value="proofbird">Proofbird BERT-en · Apache-2.0 · ~430 MB</option>
+              <option value="custom">Custom URLs (BERT WordPiece export)…</option>
+            </select>
+            <div id="gector-custom" class="hidden space-y-1.5">
+              <input id="gector-onnx-url" placeholder="model.onnx URL" class="w-full py-1.5 px-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px]" />
+              <input id="gector-vocab-url" placeholder="vocab.txt URL (BERT WordPiece)" class="w-full py-1.5 px-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px]" />
+              <input id="gector-labels-url" placeholder="labels: config.json (id2label) or labels.txt URL" class="w-full py-1.5 px-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px]" />
+              <input id="gector-verbs-url" placeholder="verb-form-vocab.txt URL" class="w-full py-1.5 px-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px]" />
             </div>
-            <input id="toggle-t5" type="checkbox" checked class="w-4 h-4 accent-blue-500 rounded cursor-pointer">
-          </label>
+            <div class="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+              <span>Min. error confidence</span>
+              <input id="gector-minprob" type="number" min="0" max="1" step="0.05" value="0.75" class="w-16 py-1 px-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px]" />
+            </div>
+            <div class="flex gap-1.5">
+              <button id="btn-load-gector" class="flex-1 py-2 px-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold transition">
+                Load GECToR
+              </button>
+              <button id="btn-run-gector" class="py-2 px-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold transition">
+                Re-scan
+              </button>
+            </div>
+            <p class="text-[10px] text-slate-500 dark:text-slate-400 leading-snug">Runs automatically on new sentences once loaded. Edits show as red. Loading Tier 2 unloads Tier 3 (one model in memory at a time); results already found stay on screen.</p>
+          </div>
 
-          <!-- Load T5 Model Button & Progress -->
-          <div class="space-y-2">
+          <!-- Tier 3: Existing Model Selector -->
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 space-y-2">
+            <label class="flex items-center justify-between cursor-pointer">
+              <div>
+                <div class="text-sm font-semibold flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-green-500"></span>
+                  Tier 3: Polish &amp; Rewrite (green)
+                </div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">Creative rewrites, shown as green lines</div>
+              </div>
+              <input id="toggle-t5" type="checkbox" checked class="w-4 h-4 accent-green-500 rounded cursor-pointer">
+            </label>
+
             <select id="model-select" class="w-full py-2 px-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-medium">
-              <option value="tiny">T5-tiny GEC · fast (~30 MB)</option>
-              <option value="t5base">T5-base GEC (vennify) · balanced (~250 MB)</option>
-              <option value="gs-small">Grammar Synthesis small (pszemraj)</option>
-              <option value="gs-large">Grammar Synthesis large · flan-t5-large (~690 MB)</option>
-              <option value="coedit">CoEdIT large (Grammarly) · (~780 MB)</option>
-              <option value="flan">Flan-T5-base · generic, experimental</option>
-              <option value="qwen">Qwen2.5-1.5B Instruct · WebGPU (~1 GB)</option>
+              <optgroup label="Polish / rewrite (green lines)">
+                <option value="coedit">CoEdIT large (Grammarly) · ~780 MB</option>
+                <option value="qwen">Qwen2.5-1.5B Instruct · WebGPU · ~1 GB</option>
+                <option value="flan">Flan-T5-base · generic, experimental</option>
+              </optgroup>
+              <optgroup label="Grammar-only models (blue lines)">
+                <option value="tiny">T5-tiny GEC · ~30 MB</option>
+                <option value="t5base">T5-base GEC (vennify) · ~250 MB</option>
+                <option value="gs-small">Grammar Synthesis small (pszemraj)</option>
+                <option value="gs-large">Grammar Synthesis large · ~690 MB</option>
+              </optgroup>
               <option value="custom">Custom Hugging Face model…</option>
             </select>
+            <div id="polish-row" class="space-y-1">
+              <select id="polish-style" class="w-full py-2 px-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-medium">
+                <option value="clearer">Polish style: clearer</option>
+                <option value="formal">Polish style: more formal</option>
+                <option value="coherent">Polish style: better flow</option>
+                <option value="creative">Polish style: creative rewrite</option>
+              </select>
+            </div>
             <div id="custom-model-box" class="hidden space-y-1.5">
               <input id="custom-model-id" placeholder="user/model-with-onnx-folder" class="w-full py-2 px-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs" />
               <select id="custom-prompt" class="w-full py-2 px-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs">
@@ -318,10 +352,7 @@
             </div>
             <p id="model-note" class="text-[11px] text-slate-500 dark:text-slate-400 leading-snug"></p>
             <button id="btn-load-t5" class="w-full py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white text-xs font-semibold flex items-center justify-center gap-2 transition shadow-sm">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/>
-              </svg>
-              <span id="btn-load-t5-text">Load AI Grammar Model</span>
+              <span id="btn-load-t5-text">Load Tier 3 AI Model</span>
             </button>
             <div id="t5-progress-wrap" class="hidden space-y-1">
               <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-1.5 overflow-hidden">
@@ -349,18 +380,26 @@
         <!-- Benchmark -->
         <section class="bg-slate-50 dark:bg-slate-800/60 rounded-2xl p-3.5 border border-slate-200/80 dark:border-slate-700/60 space-y-2">
           <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Self-Test</h3>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400">Runs the rule engines on a small built-in test set and reports precision / recall. The AI model is not included.</p>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Runs Tier 1 (plus Tier 2 when loaded) on a small built-in test set and reports precision / recall. Tier 3 is not included.</p>
           <button id="btn-bench" class="w-full py-2 px-3 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium transition">Run benchmark</button>
           <div id="bench-out" class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed"></div>
         </section>
 
-        <!-- Upload Document Section -->
+        <!-- Diagnostics (for phones without a console) -->
+        <section class="bg-slate-50 dark:bg-slate-800/60 rounded-2xl p-3.5 border border-slate-200/80 dark:border-slate-700/60 space-y-2">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Diagnostics</h3>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Everything the browser console would show. Tap Copy and paste it to me if something fails.</p>
+          <div class="flex gap-1.5">
+            <button id="btn-log-copy" class="flex-1 py-2 px-3 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium transition">Copy log</button>
+            <button id="btn-log-clear" class="py-2 px-3 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium transition">Clear</button>
+          </div>
+          <pre id="debug-log" class="max-h-60 overflow-auto rounded-xl bg-slate-900 text-slate-100 p-2.5 text-[10px] leading-snug whitespace-pre-wrap break-words"></pre>
+        </section>
+
+        <!-- Upload Document -->
         <section class="space-y-2">
           <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Import Document</h3>
           <label class="flex flex-col items-center justify-center p-4 rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-blue-500 dark:hover:border-blue-400 bg-slate-50/70 dark:bg-slate-800/40 cursor-pointer transition text-center">
-            <svg class="w-6 h-6 text-slate-400 mb-1.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z"/>
-            </svg>
             <span class="text-xs font-semibold text-slate-700 dark:text-slate-200">Upload .pdf, .docx, .md, .txt</span>
             <span class="text-[10px] text-slate-400 mt-0.5">Extracts text into CodeMirror</span>
             <input id="file-upload-input" type="file" accept=".md,.txt,.docx,.pdf" class="hidden" />
@@ -386,7 +425,7 @@
           </div>
         </section>
 
-        <!-- Display & Reading Controls (Wrap & Zoom) -->
+        <!-- Display Controls -->
         <section class="space-y-3 pt-2 border-t border-slate-200 dark:border-slate-800">
           <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Display</h3>
           <label class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 cursor-pointer">
@@ -399,9 +438,9 @@
           <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60">
             <span class="text-sm font-semibold pl-1">Zoom</span>
             <div class="flex items-center gap-1 bg-white dark:bg-slate-900 rounded-lg p-0.5 border border-slate-200 dark:border-slate-700">
-              <button id="drawer-zoom-out" title="Zoom Out (Ctrl+-)" class="w-7 h-7 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-bold flex items-center justify-center transition">−</button>
-              <button id="drawer-zoom-reset" title="Reset Zoom (Ctrl+0)" class="min-w-[44px] h-7 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold transition">100%</button>
-              <button id="drawer-zoom-in" title="Zoom In (Ctrl+=)" class="w-7 h-7 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-bold flex items-center justify-center transition">+</button>
+              <button id="drawer-zoom-out" class="w-7 h-7 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-bold flex items-center justify-center transition">−</button>
+              <button id="drawer-zoom-reset" class="min-w-[44px] h-7 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold transition">100%</button>
+              <button id="drawer-zoom-in" class="w-7 h-7 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-bold flex items-center justify-center transition">+</button>
             </div>
           </div>
         </section>
@@ -409,9 +448,6 @@
         <!-- Theme Toggle -->
         <section class="pt-2 border-t border-slate-200 dark:border-slate-800">
           <button id="btn-theme-toggle" class="w-full py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold flex items-center justify-center gap-2 transition">
-            <svg id="theme-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/>
-            </svg>
             <span id="theme-label">Dark Mode</span>
           </button>
         </section>
@@ -421,10 +457,7 @@
 
     <!-- Main Editor Column -->
     <main class="flex-1 flex flex-col min-w-0 max-w-full overflow-hidden bg-white dark:bg-slate-950 relative">
-
-      <!-- Sticky Editor Action Toolbar -->
       <div class="shrink-0 border-b border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-900/80 backdrop-blur px-3 sm:px-4 py-2 flex flex-wrap items-center justify-between gap-2 z-20">
-        <!-- Filter Pills -->
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
           <button data-filter="all" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white dark:bg-white dark:text-slate-900 transition whitespace-nowrap">
             All (<span id="count-all">0</span>)
@@ -435,79 +468,52 @@
           <button data-filter="blue" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 text-blue-600 dark:text-blue-400 border border-slate-200 dark:border-slate-700 hover:bg-blue-50 dark:hover:bg-blue-950/40 transition whitespace-nowrap">
             Style (<span id="count-blue">0</span>)
           </button>
+          <button data-filter="green" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 text-green-600 dark:text-green-400 border border-slate-200 dark:border-slate-700 hover:bg-green-50 dark:hover:bg-green-950/40 transition whitespace-nowrap">
+            Polish (<span id="count-green">0</span>)
+          </button>
         </div>
 
-        <!-- Quick Actions -->
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
           <button id="btn-accept-all" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white text-xs font-semibold shadow-sm transition flex items-center gap-1.5 shrink-0">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/>
-            </svg>
             Accept All
           </button>
-
-          <!-- Word Wrap Toggle -->
           <button id="btn-wrap-toggle" title="Toggle Word Wrap" class="px-2.5 py-1.5 rounded-xl bg-blue-50 text-blue-700 border border-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800 text-xs font-semibold transition flex items-center gap-1 shrink-0">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h12a3 3 0 010 6h-3m0 0l2-2m-2 2l2 2M3.75 18h4.5"/>
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 6h18"/><path d="M3 12h15a3 3 0 1 1 0 6h-4"/><polyline points="16 16 14 18 16 20"/><path d="M3 18h7"/>
             </svg>
             <span class="hidden sm:inline">Wrap</span>
           </button>
-
-          <!-- Zoom Controls -->
           <div class="flex items-center bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-0.5 shrink-0">
-            <button id="btn-zoom-out" title="Zoom Out (Ctrl+-)" class="w-6 h-6 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-bold flex items-center justify-center transition">−</button>
-            <button id="btn-zoom-reset" title="Reset Zoom to 100% (Ctrl+0)" class="px-1.5 h-6 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 text-[11px] font-semibold transition">100%</button>
-            <button id="btn-zoom-in" title="Zoom In (Ctrl+=)" class="w-6 h-6 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-bold flex items-center justify-center transition">+</button>
+            <button id="btn-zoom-out" class="w-6 h-6 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-bold flex items-center justify-center transition">−</button>
+            <button id="btn-zoom-reset" class="px-1.5 h-6 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 text-[11px] font-semibold transition">100%</button>
+            <button id="btn-zoom-in" class="w-6 h-6 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-bold flex items-center justify-center transition">+</button>
           </div>
-
-          <button id="btn-copy" title="Copy All" class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-xs font-medium transition shrink-0">
-            Copy
-          </button>
-          <button id="btn-paste" title="Paste" class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-xs font-medium transition shrink-0">
-            Paste
-          </button>
-          <button id="btn-select-all" title="Select All" class="hidden sm:inline-flex px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-xs font-medium transition shrink-0">
-            Select All
-          </button>
+          <button id="btn-copy" class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-xs font-medium transition shrink-0">Copy</button>
+          <button id="btn-paste" class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-xs font-medium transition shrink-0">Paste</button>
+          <button id="btn-select-all" class="hidden sm:inline-flex px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-xs font-medium transition shrink-0">Select All</button>
         </div>
       </div>
 
-      <!-- CodeMirror 6 Mount Container -->
       <div id="editor-container" class="flex-1 min-w-0 max-w-full overflow-hidden relative wrap-on"></div>
-
     </main>
   </div>
 
   <!-- Interactive Correction Tooltip Popover -->
   <div id="correction-popover" class="hidden fixed z-[60] w-[300px] max-w-[92vw] bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 p-3.5 popover-animate">
     <div class="flex items-center justify-between mb-2">
-      <span id="pop-badge" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-red-100 text-red-700 dark:bg-red-900/50 dark:text-red-300">
-        Spelling
-      </span>
-      <button id="pop-close" class="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-        </svg>
-      </button>
+      <span id="pop-badge" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-red-100 text-red-700 dark:bg-red-900/50 dark:text-red-300">Spelling</span>
+      <button id="pop-close" class="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400">✕</button>
     </div>
-
     <p id="pop-reason" class="text-xs text-slate-600 dark:text-slate-300 mb-3 leading-relaxed"></p>
-
     <div class="flex items-center gap-2 text-xs bg-slate-50 dark:bg-slate-800/80 p-2.5 rounded-xl mb-3 border border-slate-200/70 dark:border-slate-700/70 break-words">
       <span id="pop-original" class="line-through text-slate-400"></span>
       <span class="text-slate-400">→</span>
       <span id="pop-replacement" class="font-semibold text-emerald-600 dark:text-emerald-400"></span>
     </div>
-
     <div class="flex items-center gap-2">
-      <button id="pop-accept" class="flex-1 py-2 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition shadow-sm">
-        Accept
-      </button>
+      <button id="pop-accept" class="flex-1 py-2 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition shadow-sm">Accept</button>
       <button id="pop-dict" class="hidden py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs font-medium transition">+ Dictionary</button>
-      <button id="pop-ignore" class="py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs font-medium transition">
-        Ignore
-      </button>
+      <button id="pop-ignore" class="py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs font-medium transition">Ignore</button>
     </div>
   </div>
 
@@ -516,29 +522,57 @@
     <span id="toast-msg"></span>
   </div>
 
-  <!-- Main Application Script (ESM for CodeMirror 6) -->
+  <script>
+  // On-page diagnostics for devices without a console. Runs before the module script.
+  (function () {
+    var buf = [];
+    window.__pfBuf = buf;
+    function fmt(a) {
+      try {
+        if (typeof a === "string") return a;
+        if (a && a.stack) return String(a.stack).split("\n").slice(0, 3).join(" | ");
+        if (a && a.message) return a.message;
+        return JSON.stringify(a);
+      } catch (e) { return String(a); }
+    }
+    function push(lvl, args) {
+      var line = (new Date().toLocaleTimeString()) + " " + lvl + " " + Array.prototype.map.call(args, fmt).join(" ");
+      buf.push(line.slice(0, 700));
+      if (buf.length > 200) buf.shift();
+      var el = document.getElementById("debug-log");
+      if (el) { el.textContent = buf.slice(-80).join("\n"); el.scrollTop = el.scrollHeight; }
+    }
+    window.__pfLogPush = push;
+    ["info", "warn", "error"].forEach(function (lvl) {
+      var orig = console[lvl].bind(console);
+      console[lvl] = function () { orig.apply(null, arguments); push(lvl, arguments); };
+    });
+    window.addEventListener("error", function (e) {
+      push("error", [(e.message || "error") + (e.filename ? " @" + String(e.filename).split("/").pop() + ":" + e.lineno : "")]);
+    });
+    window.addEventListener("unhandledrejection", function (e) { push("error", ["Unhandled: " + fmt(e.reason)]); });
+    setTimeout(function () {
+      if (!window.__pfStarted) push("error", ["App script has not started after 10 s. A CDN import (CodeMirror) probably failed or is blocked."]);
+    }, 10000);
+  })();
+</script>
   <script type="module">
-    // All CodeMirror packages are pinned to ONE copy of @codemirror/state / view.
-    // (Mixed copies cause "Unrecognized extension value" and the underlines never render.)
     import { EditorState, StateEffect, StateField, Compartment } from "https://esm.sh/@codemirror/state@6.4.1";
     import { EditorView, Decoration, keymap } from "https://esm.sh/@codemirror/view@6.28.1?deps=@codemirror/state@6.4.1";
     import { defaultKeymap, history, historyKeymap, undo, redo } from "https://esm.sh/@codemirror/commands@6.6.0?deps=@codemirror/state@6.4.1,@codemirror/view@6.28.1";
 
-    // =========================================================
-    // 1. Default Sample Text (Rich with Red & Blue issues)
-    // =========================================================
-    const SAMPLE_TEXT = `Welcome to ProofFlow! This editor combines Harper-style grammar rules and a T5 GEC AI engine in order to help you write clearly and fast.
+    window.__pfStarted = true;
+    console.info("ProofFlow script started");
+    const SAMPLE_TEXT = `Welcome to ProofFlow! This editor combines LingoTweaker WASM, GECToR ONNX, and your selected AI rewrite model in order to help you write clearly and fast.
 
 If you recieve a draft with alot of spelling mistakes, ProofFlow will underline them with a red wavy line. For example, teh quick brown fox jumped over the lazy dog, and it was very unique. You can also click on any underlined phrase to see a suggestion and accept it in one click.
 
 Style and clarity suggestions appear with a blue wavy underline. Due to the fact that concise writing is easier to read, ProofFlow flags wordy phrases like at this point in time or in order to. It also catches repeated words like the the editor so your prose stays crisp and polished.
 
-This is an intentionally long single-line sentence designed so that you can immediately test toggling Word Wrap ON and OFF right from the toolbar or the left drawer and watch this text either wrap neatly within your viewport or scroll smoothly horizontally across the editor without pushing out the layout.
-
 Try uploading a .pdf, .docx, .md, or .txt file from the left drawer, or export your finished draft as Markdown, Word, or PDF!`;
 
     // =========================================================
-    // 2. IndexedDB Helper (ProofFlowDB)
+    // 1. IndexedDB Cache
     // =========================================================
     const DB_NAME = "ProofFlowDB";
     const DB_VERSION = 1;
@@ -550,12 +584,8 @@ Try uploading a .pdf, .docx, .md, or .txt file from the left drawer, or export y
         const req = indexedDB.open(DB_NAME, DB_VERSION);
         req.onupgradeneeded = (e) => {
           const db = e.target.result;
-          if (!db.objectStoreNames.contains("documents")) {
-            db.createObjectStore("documents", { keyPath: "id" });
-          }
-          if (!db.objectStoreNames.contains("gec_cache")) {
-            db.createObjectStore("gec_cache", { keyPath: "hash" });
-          }
+          if (!db.objectStoreNames.contains("documents")) db.createObjectStore("documents", { keyPath: "id" });
+          if (!db.objectStoreNames.contains("gec_cache")) db.createObjectStore("gec_cache", { keyPath: "hash" });
         };
         req.onsuccess = () => resolve(req.result);
         req.onerror = () => reject(req.error);
@@ -566,10 +596,9 @@ Try uploading a .pdf, .docx, .md, or .txt file from the left drawer, or export y
     async function dbGetDoc() {
       try {
         const db = await openDB();
-        return new Promise((resolve) => {
-          const tx = db.transaction("documents", "readonly");
-          const req = tx.objectStore("documents").get("current");
-          req.onsuccess = () => resolve(req.result?.content || null);
+        return await new Promise((resolve) => {
+          const req = db.transaction("documents", "readonly").objectStore("documents").get("current");
+          req.onsuccess = () => resolve(req.result?.content ?? null);
           req.onerror = () => resolve(null);
         });
       } catch { return null; }
@@ -578,18 +607,16 @@ Try uploading a .pdf, .docx, .md, or .txt file from the left drawer, or export y
     async function dbSaveDoc(content) {
       try {
         const db = await openDB();
-        const tx = db.transaction("documents", "readwrite");
-        tx.objectStore("documents").put({ id: "current", content, updatedAt: Date.now() });
+        db.transaction("documents", "readwrite").objectStore("documents").put({ id: "current", content, updatedAt: Date.now() });
       } catch {}
     }
 
     async function dbGetCache(hash) {
       try {
         const db = await openDB();
-        return new Promise((resolve) => {
-          const tx = db.transaction("gec_cache", "readonly");
-          const req = tx.objectStore("gec_cache").get(hash);
-          req.onsuccess = () => resolve(req.result?.issues || null);
+        return await new Promise((resolve) => {
+          const req = db.transaction("gec_cache", "readonly").objectStore("gec_cache").get(hash);
+          req.onsuccess = () => resolve(req.result?.issues ?? null);
           req.onerror = () => resolve(null);
         });
       } catch { return null; }
@@ -598,8 +625,7 @@ Try uploading a .pdf, .docx, .md, or .txt file from the left drawer, or export y
     async function dbSetCache(hash, issues) {
       try {
         const db = await openDB();
-        const tx = db.transaction("gec_cache", "readwrite");
-        tx.objectStore("gec_cache").put({ hash, issues, ts: Date.now() });
+        db.transaction("gec_cache", "readwrite").objectStore("gec_cache").put({ hash, issues, ts: Date.now() });
         updateCacheBadge();
       } catch {}
     }
@@ -607,9 +633,8 @@ Try uploading a .pdf, .docx, .md, or .txt file from the left drawer, or export y
     async function dbCountCache() {
       try {
         const db = await openDB();
-        return new Promise((resolve) => {
-          const tx = db.transaction("gec_cache", "readonly");
-          const req = tx.objectStore("gec_cache").count();
+        return await new Promise((resolve) => {
+          const req = db.transaction("gec_cache", "readonly").objectStore("gec_cache").count();
           req.onsuccess = () => resolve(req.result || 0);
           req.onerror = () => resolve(0);
         });
@@ -621,19 +646,14 @@ Try uploading a .pdf, .docx, .md, or .txt file from the left drawer, or export y
         const db = await openDB();
         const tx = db.transaction("gec_cache", "readwrite");
         tx.objectStore("gec_cache").clear();
-        tx.oncomplete = () => {
-          updateCacheBadge();
-          showToast("IndexedDB cache cleared");
-        };
+        tx.oncomplete = () => { updateCacheBadge(); showToast("IndexedDB cache cleared"); };
       } catch {}
     }
 
     async function updateCacheBadge() {
-      const count = await dbCountCache();
-      document.getElementById("cache-badge").textContent = `${count} cached`;
+      document.getElementById("cache-badge").textContent = `${await dbCountCache()} cached`;
     }
 
-    // Simple fast string hash for chunk caching
     function hashText(str) {
       let h = 2166136261;
       for (let i = 0; i < str.length; i++) {
@@ -644,9 +664,9 @@ Try uploading a .pdf, .docx, .md, or .txt file from the left drawer, or export y
     }
 
     // =========================================================
-    // 3. Grammar Engines: Harper Rules (Red) + T5 GEC Style (Blue)
+    // 2. Tier 1: LingoTweaker WASM (with regex fallback)
     // =========================================================
-    const HARPER_RULES = [
+    const FALLBACK_SPELLING_RULES = [
       { regex: /\bteh\b/gi, replacement: "the", badge: "Spelling", reason: "Common transposition typo." },
       { regex: /\brecieve\b/gi, replacement: "receive", badge: "Spelling", reason: "'I' before 'E' except after 'C'." },
       { regex: /\balot\b/gi, replacement: "a lot", badge: "Spelling", reason: "'a lot' should be written as two words." },
@@ -655,18 +675,18 @@ Try uploading a .pdf, .docx, .md, or .txt file from the left drawer, or export y
       { regex: /\boccured\b/gi, replacement: "occurred", badge: "Spelling", reason: "Double 'r' is required in 'occurred'." },
       { regex: /\buntill\b/gi, replacement: "until", badge: "Spelling", reason: "'until' only has one 'l'." },
       { regex: /\bwich\b/gi, replacement: "which", badge: "Spelling", reason: "Missing 'h' in 'which'." },
-      { regex: /\b(\w+)\s+\1\b/gi, replacement: "$1", badge: "Duplicate Word", reason: "You repeated the same word twice in a row." },
-      { regex: /\bi\b/g, replacement: "I", badge: "Grammar", reason: "The pronoun 'I' should always be capitalized." },
+      { regex: /\b(\w+)\s+\1\b/gi, replacement: "$1", badge: "Duplicate Word", reason: "Repeated word." },
+      { regex: /\bi\b/g, replacement: "I", badge: "Grammar", reason: "Capitalize pronoun 'I'." },
     ];
 
-    const T5_STYLE_RULES = [
-      { regex: /\bin order to\b/gi, replacement: "to", badge: "Conciseness", reason: "Wordy phrase. Using 'to' is clearer and more direct." },
-      { regex: /\bdue to the fact that\b/gi, replacement: "because", badge: "Conciseness", reason: "Consider replacing with 'because' for smoother flow." },
-      { regex: /\bat this point in time\b/gi, replacement: "now", badge: "Conciseness", reason: "Simplifying to 'now' makes your writing punchier." },
-      { regex: /\bvery unique\b/gi, replacement: "unique", badge: "Style", reason: "'Unique' is an absolute adjective; 'very' is redundant." },
-      { regex: /\bmake a decision\b/gi, replacement: "decide", badge: "Clarity", reason: "Strong verbs like 'decide' improve readability." },
-      { regex: /\bin the event that\b/gi, replacement: "if", badge: "Conciseness", reason: "Use 'if' to keep the sentence concise." },
-      { regex: /\b(?:a )?lots? of\b/gi, replacement: "many", badge: "Academic register", reason: "Informal quantifier. Prefer 'many', 'much' or a specific amount in academic writing." },
+    const STYLE_RULES = [
+      { regex: /\bin order to\b/gi, replacement: "to", badge: "Conciseness", reason: "Wordy phrase." },
+      { regex: /\bdue to the fact that\b/gi, replacement: "because", badge: "Conciseness", reason: "Use 'because'." },
+      { regex: /\bat this point in time\b/gi, replacement: "now", badge: "Conciseness", reason: "Use 'now'." },
+      { regex: /\bvery unique\b/gi, replacement: "unique", badge: "Style", reason: "'Unique' is already absolute." },
+      { regex: /\bmake a decision\b/gi, replacement: "decide", badge: "Clarity", reason: "Prefer 'decide'." },
+      { regex: /\bin the event that\b/gi, replacement: "if", badge: "Conciseness", reason: "Use 'if'." },
+      { regex: /\b(?:a )?lots? of\b/gi, replacement: "many", badge: "Academic register", reason: "Prefer formal quantifier." },
       { regex: /\bgonna\b/gi, replacement: "going to", badge: "Academic register", reason: "Informal contraction." },
       { regex: /\bwanna\b/gi, replacement: "want to", badge: "Academic register", reason: "Informal contraction." },
       { regex: /\bkinda\b/gi, replacement: "somewhat", badge: "Academic register", reason: "Informal wording." },
@@ -677,72 +697,255 @@ Try uploading a .pdf, .docx, .md, or .txt file from the left drawer, or export y
     for (const [c, f] of [["don't","do not"],["doesn't","does not"],["didn't","did not"],["can't","cannot"],["won't","will not"],
       ["isn't","is not"],["aren't","are not"],["wasn't","was not"],["weren't","were not"],["couldn't","could not"],
       ["shouldn't","should not"],["wouldn't","would not"],["hasn't","has not"],["haven't","have not"]]) {
-      T5_STYLE_RULES.push({ regex: new RegExp("\\b" + c.replace("'", "['\u2019]") + "\\b", "gi"), replacement: f,
+      STYLE_RULES.push({ regex: new RegExp("\\b" + c.replace("'", "['\u2019]") + "\\b", "gi"), replacement: f,
         badge: "Academic register", reason: "Contractions are usually avoided in formal academic writing." });
     }
 
-    // ---------- Harper (real grammar engine, WASM). Falls back to regex rules if it cannot load ----------
-    let harper = null;
-    // Pinned to harper.js 2.4.0: dist/index.js (LocalLinter) + dist/binaryInlined.js (WASM embedded).
-    // Both come from the SAME folder,
-    // so they are guaranteed to be the same version. esm.sh is only a fallback.
-    const HARPER_BASE = "https://unpkg.com/harper.js@2.4.0/dist/";
-    async function loadHarper() {
-      const attempts = [
-        async () => {
-          const [main, bin] = await Promise.all([import(HARPER_BASE + "index.js"), import(HARPER_BASE + "binaryInlined.js")]);
-          return [main, bin.binaryInlined ?? bin.default ?? Object.values(bin)[0]];
-        },
-        async () => {
-          const [main, bin] = await Promise.all([import("https://esm.sh/harper.js@2.4.0"), import(HARPER_BASE + "binaryInlined.js")]);
-          return [main, bin.binaryInlined ?? bin.default ?? main.binaryInlined ?? Object.values(bin)[0]];
-        },
-      ];
-      for (const attempt of attempts) {
-        try {
-          const [mod, binary] = await Promise.race([
-            attempt(),
-            new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 25000)),
-          ]);
-          const l = new mod.LocalLinter({ binary });
-          await l.setup();
-          harper = l;
-          showToast("Harper 2.4.0 ready");
-          return;
-        } catch (err) {
-          console.warn("Harper load attempt failed", err);
-        }
-      }
-      harper = null;
-      showToast("Harper unavailable — using basic rules");
+    let lingoEngine = null;
+    const LINGO_WASM_URL = "https://cdn.jsdelivr.net/npm/lingotweaker-wasm@0.2.8/web/lt_wasm.js";
+
+    function setTier1Note(t) { const el = document.getElementById("tier1-status"); if (el) el.textContent = t; }
+
+    // Packs live in their own tiny database so "Clear Cache" never deletes them.
+    function packDb() {
+      return new Promise((resolve, reject) => {
+        const rq = indexedDB.open("pf_lingo_packs", 1);
+        rq.onupgradeneeded = () => rq.result.createObjectStore("packs", { keyPath: "name" });
+        rq.onsuccess = () => resolve(rq.result);
+        rq.onerror = () => reject(rq.error);
+      });
+    }
+    async function packsSave(files) {
+      const db = await packDb();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction("packs", "readwrite");
+        const st = tx.objectStore("packs");
+        st.clear();
+        files.forEach((f, i) => st.put({ name: f.name, order: i, buf: f.buf }));
+        tx.oncomplete = resolve; tx.onerror = () => reject(tx.error);
+      });
+    }
+    async function packsLoad() {
+      try {
+        const db = await packDb();
+        const all = await new Promise((resolve) => {
+          const rq = db.transaction("packs", "readonly").objectStore("packs").getAll();
+          rq.onsuccess = () => resolve(rq.result || []); rq.onerror = () => resolve([]);
+        });
+        return all.sort((a, b) => a.order - b.order);
+      } catch { return []; }
     }
 
-    async function harperIssues(chunk) {
-      const out = [];
-      const lints = await harper.lint(chunk, { language: "plaintext" });
-      for (const l of lints) {
-        const sp = l.span();
-        const from = sp.start, to = sp.end;
-        const original = chunk.slice(from, to);
-        let replacement = original;
-        try {
-          const sg = l.suggestions();
-          if (sg.length) {
-            const k = sg[0].kind();
-            const t = sg[0].get_replacement_text();
-            replacement = k === 1 ? "" : k === 2 ? original + t : t;
-          }
-        } catch {}
-        let kindName = "Grammar";
-        try { kindName = l.lint_kind_pretty(); } catch {}
-        const soft = /style|readab|enhanc|word ?choice|redundan|repetit|regional|formal/i.test(kindName);
-        out.push({ localFrom: from, localTo: to, original, replacement, type: soft ? "blue" : "red",
-          badge: kindName, reason: l.message(), engine: "Harper" });
+    async function toPackBytes(buf) {
+      const u = new Uint8Array(buf);
+      if (u[0] === 0x1f && u[1] === 0x8b) {
+        const stream = new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"));
+        return new Uint8Array(await new Response(stream).arrayBuffer());
       }
+      if (u[0] === 0x28 && u[1] === 0xb5 && u[2] === 0x2f && u[3] === 0xfd) throw new Error("This pack is zstd-compressed. Use the .pack.gz file from the Releases page.");
+      return u;
+    }
+
+    let lingoMod = null;
+    let lingoLoggedFirst = false, lingoLoggedMatches = 0;
+    function lingoCheckRaw(eng, text) {
+      const fn = eng.check_matches_json || eng.checkMatchesJson || eng.check_json || eng.checkJson;
+      if (typeof fn !== "function") throw new Error("engine has no check_matches_json()");
+      const r = fn.call(eng, text);
+      return typeof r === "string" ? JSON.parse(r) : r;
+    }
+    function buildLtEngine(mod, packs) {
+      const Ctor = mod.LtEngine;
+      if (!Ctor) throw new Error("LtEngine export not found. Module exports: " + Object.keys(mod).join(", "));
+      try { console.info("LtEngine statics: " + Object.getOwnPropertyNames(Ctor).join(",") + " | methods: " + Object.getOwnPropertyNames(Ctor.prototype).join(",")); } catch {}
+      const attempts = [];
+      for (const lang of ["en-US", "en"]) {
+        for (const name of ["new_multi", "newMulti"]) {
+          if (typeof Ctor[name] === "function") {
+            attempts.push(() => Ctor[name](lang, packs, undefined));
+            attempts.push(() => Ctor[name](lang, packs, {}));
+            attempts.push(() => Ctor[name](lang, packs, "{}"));
+          }
+        }
+        if (packs.length === 1) {
+          attempts.push(() => new Ctor(lang, packs[0]));
+          attempts.push(() => new Ctor(lang, packs[0], undefined));
+          attempts.push(() => new Ctor(lang, packs[0], {}));
+        }
+      }
+      const errs = [];
+      for (const make of attempts) {
+        try {
+          const eng = make();
+          lingoCheckRaw(eng, "I has a apple.");          // smoke test: must return parseable JSON
+          return eng;
+        } catch (e) { errs.push(String(e && e.message || e)); }
+      }
+      console.warn("LtEngine build attempts failed: " + errs.join(" || "));
+      throw new Error("Could not build LtEngine (" + errs.slice(0, 3).join(" | ") + ")");
+    }
+
+    async function buildLingoFromBuffers(bufs) {
+      const packs = [];
+      for (const b of bufs) packs.push(await toPackBytes(b));
+      console.info("Pack sizes (bytes after unzip): " + packs.map(p => p.length).join(", "));
+      const eng = buildLtEngine(lingoMod, packs);
+      let rules = "";
+      try { const n = eng.grammar_rule_count ? eng.grammar_rule_count() : null; if (n) rules = ` · ${n} grammar rules`; } catch {}
+      lingoEngine = { check: async (text) => lingoCheckRaw(eng, text) };
+      try { console.info("LingoTweaker sample output:", JSON.stringify(lingoCheckRaw(eng, "I has a apple.")).slice(0, 600)); } catch {}
+      setTier1Note("LingoTweaker WASM active" + rules);
+    }
+
+    async function loadLingoTweaker() {
+      setTier1Note("Loading LingoTweaker…");
+      try {
+        lingoMod = await Promise.race([
+          import(LINGO_WASM_URL),
+          new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 20000)),
+        ]);
+        if (typeof lingoMod.default === "function") await lingoMod.default();
+        console.info("LingoTweaker module loaded. Exports: " + Object.keys(lingoMod).join(", "));
+      } catch (err) {
+        console.warn("LingoTweaker module failed to load:", err);
+        lingoMod = null; lingoEngine = null;
+        setTier1Note("Fallback regex rules (LingoTweaker module failed to load)");
+        return;
+      }
+      const stored = await packsLoad();
+      if (!stored.length) {
+        lingoEngine = null;
+        setTier1Note("Upload the language pack to enable LingoTweaker (fallback rules for now)");
+        return;
+      }
+      try {
+        await buildLingoFromBuffers(stored.map(x => x.buf));
+        showToast("LingoTweaker WASM ready");
+      } catch (err) {
+        console.warn("Stored pack could not start LingoTweaker:", err);
+        lingoEngine = null;
+        setTier1Note("Stored pack failed: " + String(err && err.message || err).slice(0, 110));
+      }
+    }
+
+    async function installLingoPacks(fileList) {
+      if (!lingoMod) { showToast("LingoTweaker module is not loaded"); return; }
+      setTier1Note("Reading pack…");
+      try {
+        const files = [...fileList].map(f => ({ name: f.name, file: f }));
+        // base pack first, sidecars (models / variant dictionaries) after it
+        files.sort((a, b) => (/models|variant|sidecar/i.test(a.name) ? 1 : 0) - (/models|variant|sidecar/i.test(b.name) ? 1 : 0));
+        const loaded = [];
+        for (const f of files) loaded.push({ name: f.name, buf: await f.file.arrayBuffer() });
+        await buildLingoFromBuffers(loaded.map(x => x.buf));
+        await packsSave(loaded);
+        showToast("LingoTweaker pack installed");
+        runCheck();
+      } catch (err) {
+        console.error(err);
+        lingoEngine = null;
+        setTier1Note("Pack failed: " + String(err && err.message || err).slice(0, 110));
+        showToast("Could not start LingoTweaker with that pack");
+      }
+    }
+
+    function styleRuleIssues(chunk) {
+      const res = [];
+      for (const rule of STYLE_RULES) {
+        rule.regex.lastIndex = 0;
+        let m;
+        while ((m = rule.regex.exec(chunk)) !== null) {
+          res.push({
+            localFrom: m.index, localTo: m.index + m[0].length,
+            original: m[0], replacement: preserveCase(m[0], rule.replacement),
+            type: "blue", badge: rule.badge, reason: rule.reason, engine: "Style rules",
+          });
+          if (m[0].length === 0) rule.regex.lastIndex++;
+        }
+      }
+      return res;
+    }
+
+    async function lingoIssues(chunk) {
+      const out = [];
+      if (lingoEngine && typeof lingoEngine.check === "function") {
+        try {
+          const res = await lingoEngine.check(chunk);
+          const matches = Array.isArray(res?.matches) ? res.matches : (Array.isArray(res) ? res : []);
+          if (!lingoLoggedFirst) { lingoLoggedFirst = true; console.info(`LingoTweaker returned ${matches.length} match(es) for the first chunk`); }
+          const nonAscii = /[^\x00-\x7f]/.test(chunk);
+          let byteToChar = null;
+          for (const m of matches) {
+            // real schema: range {start,end}, suggestions [{value}], issue_type, category_name, original_error_str
+            let from = m.range?.start ?? m.offset ?? m.start ?? 0;
+            let to = m.range?.end ?? (from + (m.length ?? 0));
+            const want = typeof m.original_error_str === "string" ? m.original_error_str
+              : (m.context && typeof m.context.text === "string" ? m.context.text.substr(m.context.offset, m.context.length) : null);
+            if (want && chunk.slice(from, to) !== want) {
+              let fixed = false;
+              if (nonAscii) {            // offsets may be UTF-8 bytes
+                if (!byteToChar) {
+                  byteToChar = new Map();
+                  const enc = new TextEncoder();
+                  let b = 0;
+                  for (let i = 0; i < chunk.length; i++) {
+                    byteToChar.set(b, i);
+                    const cp = chunk.codePointAt(i);
+                    b += enc.encode(String.fromCodePoint(cp)).length;
+                    if (cp > 0xffff) i++;
+                  }
+                  byteToChar.set(b, chunk.length);
+                }
+                const f2 = byteToChar.get(from), t2 = byteToChar.get(to);
+                if (f2 !== undefined && t2 !== undefined && chunk.slice(f2, t2) === want) { from = f2; to = t2; fixed = true; }
+              }
+              if (!fixed) {               // last resort: nearest occurrence of the reported text
+                let best = -1, bd = Infinity, pos = chunk.indexOf(want);
+                while (pos >= 0) { const d = Math.abs(pos - from); if (d < bd) { bd = d; best = pos; } pos = chunk.indexOf(want, pos + 1); }
+                if (best >= 0) { from = best; to = best + want.length; }
+              }
+            }
+            if (to <= from || to > chunk.length) continue;
+            const original = chunk.slice(from, to);
+            const r0 = m.suggestions?.[0] ?? m.replacements?.[0];
+            const rep = typeof r0 === "string" ? r0 : (r0?.value ?? original);
+            const issueType = String(m.issue_type ?? m.issueType ?? m.rule?.issueType ?? "").toLowerCase();
+            const catName = String(m.category_name ?? m.category_id ?? m.rule?.category?.name ?? "");
+            const isError = /misspell|grammar|typograph|duplicat|spell|typo/.test(issueType + " " + String(m.category_id ?? "").toLowerCase());
+            const msg = String(m.message || m.short_message || "Flagged by LingoTweaker.").replace(/<\/?suggestion>/g, "'");
+            if (lingoLoggedMatches < 4) { lingoLoggedMatches++; console.info(`LT match ${m.rule_id || "?"}: "${original}" -> "${rep}" (${issueType || "?"})`); }
+            out.push({
+              localFrom: from, localTo: to, original, replacement: rep,
+              type: isError ? "red" : "blue",
+              badge: m.short_message || catName || issueType || "LingoTweaker",
+              reason: msg,
+              engine: "LingoTweaker",
+            });
+          }
+        } catch (e) { console.warn("LingoTweaker check failed on a chunk", e); }
+        out.push(...styleRuleIssues(chunk));
+        return out;
+      }
+
+      for (const rule of FALLBACK_SPELLING_RULES) {
+        rule.regex.lastIndex = 0;
+        let m;
+        while ((m = rule.regex.exec(chunk)) !== null) {
+          const rawRep = rule.replacement.replace("$1", m[1] || "");
+          out.push({
+            localFrom: m.index, localTo: m.index + m[0].length,
+            original: m[0], replacement: preserveCase(m[0], rawRep),
+            type: "red", badge: rule.badge, reason: rule.reason, engine: "Fallback rules",
+          });
+        }
+      }
+      out.push(...styleRuleIssues(chunk));
       return out;
     }
 
-    // ---------- Academic layer: protected spans, dictionary, register & consistency ----------
+    // =========================================================
+    // 3. Protected Spans, Dictionary, Consistency & Priority Merge
+    // =========================================================
     const PROTECT_PATTERNS = [
       /```[\s\S]*?```/g, /`[^`\n]+`/g, /\$\$[\s\S]*?\$\$/g, /\$[^$\n]+\$/g,
       /\\[A-Za-z]+\*?(?:\[[^\]\n]*\])*(?:\{[^{}\n]*\})*/g,
@@ -750,13 +953,17 @@ Try uploading a .pdf, .docx, .md, or .txt file from the left drawer, or export y
       /\[\d+(?:\s*[,\u2013-]\s*\d+)*\]/g,
       /\([A-Z][^()\n]{0,80}?,?\s(?:1[89]|20)\d{2}[a-z]?(?:[;,][^()\n]{0,80}?)?\)/g,
       /\b[A-Z][A-Za-z-]+ et al\.?/g,
+      /\b[A-Za-z]-(?:th|st|nd|rd)\b/g,
     ];
     function protectedSpans(text) {
       const res = [];
       for (const re of PROTECT_PATTERNS) {
         re.lastIndex = 0;
         let m;
-        while ((m = re.exec(text))) { res.push({ from: m.index, to: m.index + m[0].length, text: m[0] }); if (m[0].length === 0) re.lastIndex++; }
+        while ((m = re.exec(text))) {
+          res.push({ from: m.index, to: m.index + m[0].length, text: m[0] });
+          if (m[0].length === 0) re.lastIndex++;
+        }
       }
       return res;
     }
@@ -764,167 +971,727 @@ Try uploading a .pdf, .docx, .md, or .txt file from the left drawer, or export y
     const saveDict = (set) => { try { localStorage.setItem("pf_dict", JSON.stringify([...set])); } catch {} };
 
     const SUFFIX = "(?:e|es|ed|ing|ation|ations|er|ers)";
-    const SPELL_PAIRS = [["organiz","organis",SUFFIX],["recogniz","recognis",SUFFIX],["summariz","summaris",SUFFIX],["utiliz","utilis",SUFFIX],
-      ["generaliz","generalis",SUFFIX],["minimiz","minimis",SUFFIX],["maximiz","maximis",SUFFIX],["normaliz","normalis",SUFFIX],
-      ["standardiz","standardis",SUFFIX],["analyz","analys","(?:e|es|ed|ing|er|ers)"],
-      ["color","colour","(?:s|ed|ing)?"],["behavior","behaviour","(?:s|al)?"],["favor","favour","(?:s|ed|ing|able)?"]];
+    const SPELL_PAIRS = [
+      ["organiz","organis",SUFFIX],["recogniz","recognis",SUFFIX],["summariz","summaris",SUFFIX],["utiliz","utilis",SUFFIX],
+      ["color","colour","(?:s|ed|ing)?"],["behavior","behaviour","(?:s|al)?"],["favor","favour","(?:s|ed|ing|able)?"]
+    ];
     function consistencyIssues(doc) {
       const found = [];
       for (const [us, uk, suf] of SPELL_PAIRS) {
-        const reUS = new RegExp("\\b" + us + suf + "\\b", "gi");
-        const reUK = new RegExp("\\b" + uk + suf + "\\b", "gi");
-        const A = [...doc.matchAll(reUS)], B = [...doc.matchAll(reUK)];
+        const A = [...doc.matchAll(new RegExp("\\b" + us + suf + "\\b", "gi"))];
+        const B = [...doc.matchAll(new RegExp("\\b" + uk + suf + "\\b", "gi"))];
         if (!A.length || !B.length) continue;
         const flagUK = B.length <= A.length;
         for (const m of flagUK ? B : A) {
-          const rep = flagUK ? m[0].replace(new RegExp(uk, "i"), (x) => preserveCase(x, us)) : m[0].replace(new RegExp(us, "i"), (x) => preserveCase(x, uk));
+          const rep = flagUK
+            ? m[0].replace(new RegExp(uk, "i"), (x) => preserveCase(x, us))
+            : m[0].replace(new RegExp(us, "i"), (x) => preserveCase(x, uk));
           const from = m.index, to = m.index + m[0].length, ignoreKey = `${from}:${to}:${m[0]}`;
           if (state.ignoredKeys.has(ignoreKey)) continue;
-          found.push({ from, to, original: m[0], replacement: rep, type: "blue", badge: "Consistency",
-            reason: "Both US and UK spellings appear in this document. Pick one variant and use it throughout.", engine: "Style", ignoreKey });
+          found.push({
+            from, to, original: m[0], replacement: rep, type: "blue", badge: "Consistency",
+            reason: "Mixed US/UK spelling detected.", engine: "LingoTweaker", priority: 1, ignoreKey
+          });
         }
       }
       return found;
     }
 
-    function assemble(doc, ruleIssues, aiIssues) {
-      const prot = protectedSpans(doc);
-      const dict = getDict();
-      const all = [...ruleIssues, ...(state.t5Enabled ? consistencyIssues(doc) : []), ...aiIssues].filter(i =>
-        !prot.some(p => i.from < p.to && i.to > p.from) &&
-        !(i.type === "red" && dict.has(i.original.toLowerCase())));
-      return resolveOverlaps(all);
+    function resolveOverlaps(items) {
+      items.sort((a, b) => (a.priority - b.priority) || (a.from - b.from));
+      const kept = [];
+      for (const item of items) {
+        const overlaps = kept.some(k => item.from < k.to && item.to > k.from);
+        if (!overlaps) kept.push(item);
+      }
+      return kept.sort((a, b) => a.from - b.from);
     }
 
+    function assemble(doc, tier1Issues, tier2Issues, tier3Issues) {
+      const prot = protectedSpans(doc);
+      const dict = getDict();
+      const ok = (i) => !prot.some(p => i.from < p.to && i.to > p.from) &&
+        !(i.type === "red" && dict.has(i.original.toLowerCase())) &&
+        !state.ignoredKeys.has(i.ignoreKey);
+      const t3word = tier3Issues.filter(i => i.type !== "green");
+      const t3green = tier3Issues.filter(i => i.type === "green");
+      const merged = [
+        ...tier1Issues.map(i => ({ ...i, priority: 1 })),
+        ...(state.tier1Enabled ? consistencyIssues(doc) : []),
+        ...tier2Issues.map(i => ({ ...i, priority: 2 })),
+        ...t3word.map(i => ({ ...i, priority: 3 })),
+      ].filter(ok);
+      const kept = resolveOverlaps(merged);
+      // Green rewrites cover a whole sentence, so they sit alongside word-level marks instead of competing with them.
+      const greens = t3green.filter(i => !state.ignoredKeys.has(i.ignoreKey)).map(i => ({ ...i, priority: 4 }));
+      return kept.concat(greens).sort((a, b) => a.from - b.from || (a.to - a.from) - (b.to - b.from));
+    }
+
+    // =========================================================
+    // 4. App State & Single-Resident ML Lifecycle
+    // =========================================================
     let state = {
-      harperEnabled: true,
+      tier1Enabled: true,
+      gectorEnabled: true,
       t5Enabled: true,
-      filter: "all", // all | red | blue
+      filter: "all",
       ignoredKeys: new Set(),
       issues: [],
+      tier1Issues: [],
+      gectorIssues: [],
       activeIssue: null,
-      t5ModelLoaded: false,
+      gectorSession: null,
+      gectorUrl: "",
       t5Pipeline: null,
-      ruleIssues: [],
       modelPrefix: "",
-      modelId: "", modelKind: "",
+      modelId: "",
+      modelKind: "", modelKey: "", modelMode: "grammar", polishStyle: "clearer", t3Key: "", gector: null,
       wordWrap: localStorage.getItem("pf_word_wrap") !== "false",
       zoom: Math.min(200, Math.max(70, parseInt(localStorage.getItem("pf_zoom") || "100", 10) || 100)),
     };
 
+    async function unloadAllML() {
+      if (state.gectorSession) {
+        try { await state.gectorSession.release(); } catch {}
+        state.gectorSession = null;
+        state.gector = null;
+        document.getElementById("gector-status").textContent = "Unloaded (results found so far stay on screen)";
+      }
+      if (state.t5Pipeline) {
+        try { await state.t5Pipeline.dispose?.(); } catch {}
+        state.t5Pipeline = null;
+        state.modelId = "";
+        document.getElementById("btn-load-t5-text").textContent = "Load Tier 3 AI Model";
+      }
+    }
+
     function preserveCase(original, replacement) {
       if (!original || !replacement) return replacement;
       if (original === original.toUpperCase() && original.length > 1) return replacement.toUpperCase();
-      if (original[0] === original[0].toUpperCase()) {
-        return replacement[0].toUpperCase() + replacement.slice(1);
-      }
+      if (original[0] === original[0].toUpperCase()) return replacement[0].toUpperCase() + replacement.slice(1);
       return replacement;
     }
 
-    async function analyzeText(fullText) {
+    async function analyzeTier1(fullText) {
       const chunks = fullText.split(/(\n+)/);
       let offset = 0;
-      const allIssues = [];
-
+      const all = [];
       for (const chunk of chunks) {
-        if (!chunk.trim()) {
-          offset += chunk.length;
-          continue;
-        }
-        const key = `v3_${harper ? "h" : "r"}_${hashText(chunk)}_${state.harperEnabled ? 1 : 0}_${state.t5Enabled ? 1 : 0}`;
+        if (!chunk.trim()) { offset += chunk.length; continue; }
+        const key = `lt_v4_${lingoEngine ? "w" : "f"}_${hashText(chunk)}_${state.tier1Enabled ? 1 : 0}`;
         let chunkIssues = await dbGetCache(key);
-
         if (!chunkIssues) {
-          chunkIssues = [];
-          if (state.harperEnabled && harper) {
-            try { chunkIssues.push(...await harperIssues(chunk)); } catch (e) { console.warn("Harper lint failed", e); }
-          }
-          if (state.harperEnabled && !harper) {
-            for (const rule of HARPER_RULES) {
-              rule.regex.lastIndex = 0;
-              let m;
-              while ((m = rule.regex.exec(chunk)) !== null) {
-                const rawRep = rule.replacement.replace("$1", m[1] || "");
-                chunkIssues.push({
-                  localFrom: m.index,
-                  localTo: m.index + m[0].length,
-                  original: m[0],
-                  replacement: preserveCase(m[0], rawRep),
-                  type: "red",
-                  badge: rule.badge,
-                  reason: rule.reason,
-                  engine: "Rules",
-                });
-              }
-            }
-          }
-          if (state.t5Enabled) {
-            for (const rule of T5_STYLE_RULES) {
-              rule.regex.lastIndex = 0;
-              let m;
-              while ((m = rule.regex.exec(chunk)) !== null) {
-                chunkIssues.push({
-                  localFrom: m.index,
-                  localTo: m.index + m[0].length,
-                  original: m[0],
-                  replacement: preserveCase(m[0], rule.replacement),
-                  type: "blue",
-                  badge: rule.badge,
-                  reason: rule.reason,
-                  engine: "Style",
-                });
-              }
-            }
-          }
+          chunkIssues = state.tier1Enabled ? await lingoIssues(chunk) : [];
           await dbSetCache(key, chunkIssues);
         }
-
         for (const item of chunkIssues) {
-          const from = offset + item.localFrom;
-          const to = offset + item.localTo;
-          const ignoreKey = `${from}:${to}:${item.original}`;
-          if (!state.ignoredKeys.has(ignoreKey)) {
-            allIssues.push({ ...item, from, to, ignoreKey });
-          }
+          const from = offset + item.localFrom, to = offset + item.localTo;
+          all.push({ ...item, from, to, ignoreKey: `${from}:${to}:${item.original}` });
         }
         offset += chunk.length;
       }
-
-      // Remove overlapping issues (prefer red errors over blue style)
-      return allIssues;
+      return all;
     }
 
-    function resolveOverlaps(allIssues) {
-      allIssues.sort((a, b) => a.from - b.from || (a.type === b.type ? 0 : a.type === "red" ? -1 : 1));
-      const clean = [];
-      let lastEnd = -1;
-      for (const issue of allIssues) {
-        if (issue.from >= lastEnd) {
-          clean.push(issue);
-          lastEnd = issue.to;
+    // =========================================================
+    // 5. Tier 2: GECToR ONNX (onnxruntime-web)
+    // =========================================================
+    // Real GECToR decoder for BERT-WordPiece exports (e.g. proofbird/gector-bert-en).
+    // Pipeline: words -> WordPiece ids -> ONNX tagger -> edit tag per word -> apply edits -> repeat (max 5 passes).
+    let ortLib = null;
+    async function loadOrt() {
+      if (ortLib) return ortLib;
+      let lastErr = null;
+      for (const url of ["https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.mjs", "https://esm.sh/onnxruntime-web@1.20.1"]) {
+        try {
+          const mod = await import(url);
+          try { mod.env.wasm.wasmPaths = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/"; mod.env.wasm.numThreads = 1; } catch {}
+          ortLib = mod;
+          return ortLib;
+        } catch (e) { lastErr = e; console.warn("onnxruntime-web import failed:", url, e); }
+      }
+      throw lastErr;
+    }
+
+    const GECTOR_PRESETS = {
+      proofbird: { base: "https://huggingface.co/proofbird/gector-bert-en/resolve/main/", model: "model.onnx", vocab: "vocab.txt", labels: "config.json", verbs: "verb-form-vocab.txt" },
+    };
+    function readGectorSpec() {
+      const key = document.getElementById("gector-preset").value;
+      let spec;
+      if (key === "custom") {
+        spec = {
+          model: document.getElementById("gector-onnx-url").value.trim(),
+          vocab: document.getElementById("gector-vocab-url").value.trim(),
+          labels: document.getElementById("gector-labels-url").value.trim(),
+          verbs: document.getElementById("gector-verbs-url").value.trim(),
+        };
+        if (!spec.model || !spec.vocab || !spec.labels) { showToast("Fill in model, vocab and labels URLs"); return null; }
+      } else {
+        const P = GECTOR_PRESETS[key];
+        spec = { model: P.base + P.model, vocab: P.base + P.vocab, labels: P.base + P.labels, verbs: P.base + P.verbs };
+      }
+      const mp = parseFloat(document.getElementById("gector-minprob").value);
+      spec.minErrorProb = Number.isFinite(mp) ? Math.min(1, Math.max(0, mp)) : 0.75;
+      return spec;
+    }
+
+    async function fetchBytes(url, onProgress) {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
+      const total = +res.headers.get("content-length") || 0;
+      const reader = res.body.getReader();
+      const chunks = [];
+      let got = 0;
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        chunks.push(value); got += value.length;
+        if (onProgress) onProgress(got, total);
+      }
+      const out = new Uint8Array(got);
+      let o = 0;
+      for (const c of chunks) { out.set(c, o); o += c.length; }
+      return out;
+    }
+    async function fetchTextOrThrow(url) {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
+      return res.text();
+    }
+
+    function parseLabels(raw) {
+      try {
+        const j = JSON.parse(raw);
+        if (Array.isArray(j)) return j;
+        if (j.id2label) { const arr = []; for (const [k, v] of Object.entries(j.id2label)) arr[+k] = v; return arr; }
+        if (Array.isArray(j.labels)) return j.labels;
+        if (j.label2id) { const arr = []; for (const [k, v] of Object.entries(j.label2id)) arr[+v] = k; return arr; }
+      } catch {}
+      return raw.split(/\r?\n/).filter(Boolean);
+    }
+    function parseVerbVocab(txt) {
+      const dec = new Map();
+      for (const line of txt.split(/\r?\n/)) {
+        if (!line.includes(":")) continue;
+        const [words, tags] = line.split(":");
+        const w = words.split("_"), t = (tags || "").trim().split("_");
+        if (w.length !== 2 || t.length !== 2) continue;
+        const key = `${w[0]}_${t[0]}_${t[1]}`;
+        if (!dec.has(key)) dec.set(key, w[1]);
+      }
+      return dec;
+    }
+
+    // BERT WordPiece (cased): greedy longest-match, [UNK] if a word cannot be covered.
+    function wpIds(word, g) {
+      if (word.length > 100) return [g.unk];
+      const ids = [];
+      let start = 0;
+      while (start < word.length) {
+        let end = word.length, cur = null;
+        while (start < end) {
+          let sub = word.slice(start, end);
+          if (start > 0) sub = "##" + sub;
+          if (g.vocab.has(sub)) { cur = g.vocab.get(sub); break; }
+          end--;
+        }
+        if (cur === null) return [g.unk];
+        ids.push(cur);
+        start = end;
+      }
+      return ids;
+    }
+
+    async function gectorTag(words) {
+      const g = state.gector, ort = ortLib;
+      const ids = [g.cls], first = [0];
+      for (const w of words) { first.push(ids.length); ids.push(...wpIds(w, g)); }
+      ids.push(g.sep);
+      if (ids.length > 510) return null;
+      const T = ids.length;
+      const out = await state.gectorSession.run({
+        input_ids: new ort.Tensor("int64", BigInt64Array.from(ids, x => BigInt(x)), [1, T]),
+        attention_mask: new ort.Tensor("int64", new BigInt64Array(T).fill(1n), [1, T]),
+      });
+      const keys = Object.keys(out);
+      const L = out.logits_labels || out[keys[0]];
+      const D = out.logits_d || out[keys[1]];
+      const V = L.dims[2], ld = L.data, dd = D ? D.data : null;
+      const perTok = [];
+      let maxErr = 0;
+      for (const t of first) {
+        const base = t * V;
+        let mx = -Infinity;
+        for (let v = 0; v < V; v++) if (ld[base + v] > mx) mx = ld[base + v];
+        let sum = 0;
+        const probs = new Float32Array(V);
+        for (let v = 0; v < V; v++) { const e = Math.exp(ld[base + v] - mx); probs[v] = e; sum += e; }
+        for (let v = 0; v < V; v++) probs[v] /= sum;
+        probs[g.keepIdx] += g.keepConf;
+        let best = 0;
+        for (let v = 1; v < V; v++) if (probs[v] > probs[best]) best = v;
+        let pe = 1;
+        if (dd) { const a = dd[t * 2], b = dd[t * 2 + 1], m = Math.max(a, b); const ea = Math.exp(a - m), eb = Math.exp(b - m); pe = eb / (ea + eb); }
+        perTok.push({ best, pe });
+        if (pe > maxErr) maxErr = pe;
+      }
+      const gate = maxErr >= g.minErrorProb;      // whole sentence left alone unless some word is likely wrong
+      return perTok.map(p => (gate && p.pe >= g.minErrorProb) ? (g.labels[p.best] || "$KEEP") : "$KEEP");
+    }
+
+    function applyCaseTag(t, tag) {
+      switch (tag) {
+        case "LOWER": return t.toLowerCase();
+        case "UPPER": return t.toUpperCase();
+        case "CAPITAL": return t ? t[0].toUpperCase() + t.slice(1).toLowerCase() : t;
+        case "CAPITAL_1": return t.length > 1 ? t[0] + t[1].toUpperCase() + t.slice(2).toLowerCase() : t;
+        case "UPPER_-1": return t.length > 1 ? t.slice(0, -1).toUpperCase() + t.slice(-1) : t;
+      }
+      return null;
+    }
+    function transformToken(text, tag, verbDec) {
+      const t = tag.slice("$TRANSFORM_".length);
+      if (t.startsWith("CASE_")) return applyCaseTag(text, t.slice(5));
+      if (t.startsWith("VERB_")) {
+        const k = t.slice(5);
+        const v = verbDec.get(`${text}_${k}`);
+        if (v !== undefined) return v;
+        const lv = verbDec.get(`${text.toLowerCase()}_${k}`);
+        return lv !== undefined ? preserveCase(text, lv) : null;
+      }
+      if (t.startsWith("SUF_")) {
+        const rest = t.slice(4), i = rest.indexOf("_");
+        const oldS = i < 0 ? rest : rest.slice(0, i), newS = i < 0 ? "" : rest.slice(i + 1);
+        if (oldS && !text.endsWith(oldS)) return null;
+        return text.slice(0, text.length - oldS.length) + newS;
+      }
+      if (t === "AGREEMENT_SINGULAR") return text.endsWith("s") ? text.slice(0, -1) : null;
+      if (t === "AGREEMENT_PLURAL") return text + "s";
+      if (t === "SPLIT_HYPHEN") return text.replace(/-/g, " ");
+      return null;
+    }
+
+    // tokens: [{text, orig, virtual?, tag?}]   tags[0] belongs to the virtual $START word, tags[i+1] to tokens[i]
+    function applyTags(tokens, tags, verbDec) {
+      const out = [];
+      let changed = false, mergeNext = null;
+      if (tags[0] && tags[0].startsWith("$APPEND_")) { out.push({ text: tags[0].slice(8), orig: -1, tag: tags[0] }); changed = true; }
+      for (let i = 0; i < tokens.length; i++) {
+        const tok = tokens[i], tag = tags[i + 1] || "$KEEP";
+        if (mergeNext !== null && !tok.virtual) {
+          const p = out[out.length - 1];
+          p.text = p.text + mergeNext + tok.text; changed = true; mergeNext = null;
+          continue;
+        }
+        if (tok.virtual || tag === "$KEEP") { out.push({ ...tok }); continue; }
+        if (tag === "$DELETE") { changed = true; continue; }
+        if (tag.startsWith("$APPEND_")) { out.push({ ...tok }); out.push({ text: tag.slice(8), orig: -1, tag }); changed = true; continue; }
+        if (tag.startsWith("$REPLACE_")) {
+          const x = tag.slice(9);
+          if (x !== tok.text) { out.push({ ...tok, text: x, tag }); changed = true; } else out.push({ ...tok });
+          continue;
+        }
+        if (tag.startsWith("$TRANSFORM_")) {
+          const nt = transformToken(tok.text, tag, verbDec);
+          if (nt === null || nt === tok.text) { out.push({ ...tok }); continue; }
+          changed = true;
+          if (nt.includes(" ")) { const [a, ...b] = nt.split(" "); out.push({ ...tok, text: a, tag }); for (const w of b) out.push({ text: w, orig: -1, tag }); }
+          else out.push({ ...tok, text: nt, tag });
+          continue;
+        }
+        if (tag === "$MERGE_SPACE") { out.push({ ...tok }); mergeNext = ""; continue; }
+        if (tag === "$MERGE_HYPHEN") { out.push({ ...tok }); mergeNext = "-"; continue; }
+        out.push({ ...tok });
+      }
+      return { out, changed };
+    }
+
+    function detok(arr) {
+      return arr.join(" ")
+        .replace(/\s*['\u2019]\s*(s|t|re|ve|ll|d|m)\b/gi, "'$1")
+        .replace(/\s+([.,;:!?%)\]}])/g, "$1")
+        .replace(/([(\[{\u201C])\s+/g, "$1");
+    }
+
+    function gectorRegions(origToks, finalToks) {
+      const segs = [];
+      let cur = null, lastOrig = -1;
+      const open = () => { if (!cur) { cur = { orig: [], news: [], tags: new Set(), anchor: lastOrig }; segs.push(cur); } return cur; };
+      for (const f of finalToks) {
+        if (f.virtual) continue;
+        if (f.orig >= 0) {
+          for (let k = lastOrig + 1; k < f.orig; k++) { const c = open(); c.orig.push(k); c.tags.add("$DELETE"); }
+          lastOrig = f.orig;
+          if (f.text !== origToks[f.orig].text) { const c = open(); c.orig.push(f.orig); c.news.push(f.text); if (f.tag) c.tags.add(f.tag); }
+          else cur = null;
+        } else { const c = open(); c.news.push(f.text); if (f.tag) c.tags.add(f.tag); }
+      }
+      for (let k = lastOrig + 1; k < origToks.length; k++) { const c = open(); c.orig.push(k); c.tags.add("$DELETE"); }
+      return segs;
+    }
+    function gectorKind(tags) {
+      const t = [...tags][0] || "";
+      if (t.startsWith("$TRANSFORM_VERB")) return ["Verb form", "A verb or word form looks wrong here."];
+      if (t.startsWith("$TRANSFORM_SUF") || t.startsWith("$TRANSFORM_AGREEMENT")) return ["Agreement", "Word ending or agreement looks wrong here."];
+      if (t.startsWith("$TRANSFORM_CASE")) return ["Capitalization", "Capitalization looks wrong here."];
+      if (t.startsWith("$APPEND")) return ["Missing word", "A word seems to be missing here."];
+      if (t.startsWith("$DELETE")) return ["Extra word", "This word seems unnecessary."];
+      if (t.startsWith("$REPLACE")) return ["Wrong word", "A different word fits better here."];
+      if (t.startsWith("$MERGE")) return ["Spacing", "These pieces should be joined."];
+      return ["Grammar", "Grammar edit suggested by the GECToR tagger."];
+    }
+
+    // Edits for ONE sentence, local offsets. Returns [{from,to,replacement,badge,reason}]
+    async function gectorEditsForSentence(text) {
+      const g = state.gector;
+      if (!g || !state.gectorSession) return [];
+      const toks = [...text.matchAll(/[\p{L}\p{N}\p{M}]+|[^\s\p{L}\p{N}\p{M}]/gu)].map(m => ({ text: m[0], start: m.index, end: m.index + m[0].length }));
+      if (toks.length < 2 || toks.length > 120) return [];
+      let cur = toks.map((t, i) => ({ text: t.text, orig: i }));
+      if (!/[.!?]["')\]]*\s*$/.test(text)) cur.push({ text: ".", orig: -2, virtual: true });   // the model expects a final full stop
+      const seen = new Set([cur.map(t => t.text).join(" ")]);
+      for (let pass = 0; pass < 5; pass++) {
+        const tags = await gectorTag(cur.map(t => t.text));
+        if (!tags) return [];
+        const { out, changed } = applyTags(cur, tags, g.verbDec);
+        if (!changed) break;
+        const key = out.map(t => t.text).join(" ");
+        if (seen.has(key)) break;
+        seen.add(key);
+        cur = out;
+      }
+      const finalWords = cur.filter(t => !t.virtual).length;
+      if (finalWords > toks.length * 1.6 + 3) return [];     // runaway edits: ignore this sentence
+      const edits = [];
+      for (const sg of gectorRegions(toks, cur)) {
+        const [badge, reason] = gectorKind(sg.tags);
+        let from, to, repl;
+        if (sg.orig.length) {
+          const a = toks[sg.orig[0]], b = toks[sg.orig[sg.orig.length - 1]];
+          from = a.start; to = b.end; repl = detok(sg.news);
+        } else if (sg.news.length && sg.anchor >= 0) {
+          const pv = toks[sg.anchor];
+          from = pv.start; to = pv.end; repl = detok([pv.text, ...sg.news]);
+        } else if (sg.news.length && toks.length) {
+          const nx = toks[0];
+          from = nx.start; to = nx.end; repl = detok([...sg.news, nx.text]);
+        } else continue;
+        if (text.slice(from, to) === repl) continue;
+        edits.push({ from, to, replacement: repl, badge, reason });
+      }
+      return edits.length > Math.max(3, toks.length * 0.5) ? [] : edits;
+    }
+
+    const gectorMemo = new Map();      // sentence text -> local edits (kept after the model is unloaded)
+    let gectorTimer = null, gectorRunning = false;
+    const gectorCacheKey = (text) => `g_${state.gector.key}_${state.gector.minErrorProb}_${hashText(text)}`;
+
+    function buildGectorIssues(doc) {
+      const out = [];
+      for (const sn of splitSentences(doc)) {
+        const edits = gectorMemo.get(sn.text);
+        if (!edits) continue;
+        for (const e of edits) {
+          const from = sn.from + e.from, to = sn.from + e.to;
+          const original = doc.slice(from, to);
+          if (original === e.replacement) continue;
+          out.push({ from, to, original, replacement: e.replacement, type: "red", badge: e.badge, reason: e.reason,
+            engine: "GECToR", ignoreKey: `${from}:${to}:${original}` });
         }
       }
-      return clean;
+      return out;
+    }
+
+    function scheduleGector() {
+      if (!state.gectorSession || !state.gectorEnabled) return;
+      clearTimeout(gectorTimer);
+      gectorTimer = setTimeout(() => runGectorPass(), 800);
+    }
+    async function scanGector() {
+      if (!state.gectorSession) { showToast("Load GECToR first"); return; }
+      gectorMemo.clear();
+      runGectorPass();
+    }
+
+    async function loadGector() {
+      const spec = readGectorSpec();
+      if (!spec) return;
+      const st = document.getElementById("gector-status");
+      setStatus("loading", "Loading GECToR...");
+      try {
+        await unloadAllML();
+        const ort = await loadOrt();
+        st.textContent = "Fetching vocab, labels and verb table...";
+        const [vocabTxt, labelsRaw, verbTxt] = await Promise.all([
+          fetchTextOrThrow(spec.vocab), fetchTextOrThrow(spec.labels), spec.verbs ? fetchTextOrThrow(spec.verbs) : Promise.resolve(""),
+        ]);
+        const vocab = new Map();
+        vocabTxt.split(/\r?\n/).forEach((t, i) => { if (t !== "") vocab.set(t, i); });
+        if (!vocab.has("[CLS]") || !vocab.has("[SEP]")) throw new Error("vocab.txt is not a BERT WordPiece vocab (RoBERTa/BPE GECToR exports are not supported yet)");
+        const labels = parseLabels(labelsRaw);
+        if (!labels.includes("$KEEP")) throw new Error("labels file has no $KEEP tag");
+        const bytes = await fetchBytes(spec.model, (got, total) => {
+          st.textContent = total ? `Downloading model ${(got / total * 100).toFixed(0)}% of ${(total / 1048576).toFixed(0)} MB` : `Downloading model ${(got / 1048576).toFixed(0)} MB`;
+        });
+        st.textContent = "Starting ONNX Runtime...";
+        state.gectorSession = await ort.InferenceSession.create(bytes, { executionProviders: ["wasm"], graphOptimizationLevel: "all" });
+        state.gector = { vocab, labels, keepIdx: labels.indexOf("$KEEP"), cls: vocab.get("[CLS]"), sep: vocab.get("[SEP]"),
+          unk: vocab.get("[UNK]") ?? 100, verbDec: parseVerbVocab(verbTxt), minErrorProb: spec.minErrorProb, keepConf: 0, key: hashText(spec.model) };
+        gectorMemo.clear();
+        st.textContent = `Loaded · ${labels.length} tags · ${state.gector.verbDec.size} verb forms`;
+        setStatus("ready", "GECToR Ready");
+        showToast("GECToR loaded");
+        scheduleGector();
+      } catch (err) {
+        console.error(err);
+        state.gectorSession = null; state.gector = null;
+        st.textContent = "Load failed: " + String(err && err.message || err).slice(0, 140);
+        setStatus("ready", "Ready");
+        showToast("GECToR load failed");
+      }
+    }
+
+    async function runGectorPass() {
+      if (gectorRunning || !view || !state.gectorSession || !state.gector) return;
+      gectorRunning = true;
+      const st = document.getElementById("gector-status");
+      try {
+        const sents = splitSentences(view.state.doc.toString());
+        let n = 0;
+        for (const sn of sents) {
+          if (!state.gectorSession) break;           // unloaded meanwhile
+          n++;
+          if (gectorMemo.has(sn.text)) continue;
+          let edits = await dbGetCache(gectorCacheKey(sn.text));
+          if (!edits) {
+            setStatus("checking", `GECToR ${n}/${sents.length}`);
+            edits = await gectorEditsForSentence(sn.text);
+            await dbSetCache(gectorCacheKey(sn.text), edits);
+          }
+          gectorMemo.set(sn.text, edits);
+          if (n % 3 === 0) applyIssues();
+        }
+        applyIssues();
+        if (state.gectorSession && splitSentences(view.state.doc.toString()).some(x => !gectorMemo.has(x.text))) setTimeout(scheduleGector, 300);
+      } catch (err) {
+        console.error("GECToR pass failed", err);
+        showToast("GECToR error, see console");
+        st.textContent = "Run error: " + String(err && err.message || err).slice(0, 120);
+      } finally {
+        gectorRunning = false;
+        setStatus("ready", "GECToR Ready");
+      }
     }
 
     // =========================================================
-    // 4. CodeMirror 6 Custom Decorations & State
+    // 6. Tier 3: Existing Transformers.js Model Pipeline
+    // =========================================================
+    const t5Memo = new Map();
+    let t5Timer = null, t5Running = false;
+
+    function splitSentences(text) {
+      const out = [];
+      const re = /[^.!?\n]+[.!?]*/g;
+      let m;
+      while ((m = re.exec(text))) {
+        const lead = m[0].match(/^\s*/)[0].length;
+        const t = m[0].trim();
+        if (t) out.push({ text: t, from: m.index + lead });
+      }
+      return out;
+    }
+
+    function diffEdits(orig, fixed) {
+      const ow = [...orig.matchAll(/\S+/g)].map(m => ({ w: m[0], from: m.index, to: m.index + m[0].length }));
+      const fw = fixed.split(/\s+/).filter(Boolean);
+      const n = ow.length, m2 = fw.length;
+      const L = Array.from({ length: n + 1 }, () => new Int32Array(m2 + 1));
+      for (let i = n - 1; i >= 0; i--)
+        for (let j = m2 - 1; j >= 0; j--)
+          L[i][j] = ow[i].w === fw[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+      const edits = [];
+      let i = 0, j = 0;
+      while (i < n || j < m2) {
+        if (i < n && j < m2 && ow[i].w === fw[j]) { i++; j++; continue; }
+        const di = i, dj = j;
+        while ((i < n || j < m2) && !(i < n && j < m2 && ow[i].w === fw[j])) {
+          if (j >= m2 || (i < n && L[i + 1][j] >= L[i][j + 1])) i++; else j++;
+        }
+        const del = ow.slice(di, i), ins = fw.slice(dj, j).join(" ");
+        if (del.length) edits.push({ from: del[0].from, to: del[del.length - 1].to, replacement: ins });
+        else if (di > 0) edits.push({ from: ow[di - 1].from, to: ow[di - 1].to, replacement: ow[di - 1].w + " " + ins });
+        else if (di < n) edits.push({ from: ow[di].from, to: ow[di].to, replacement: ins + " " + ow[di].w });
+      }
+      return edits;
+    }
+
+    const nums = (t) => (t.match(/\d+(?:[.,]\d+)?/g) || []).sort().join("|");
+    function acceptable(orig, fixed) {
+      const r = fixed.length / orig.length;
+      if (r < 0.7 || r > 1.4) return false;
+      if (nums(orig) !== nums(fixed)) return false;
+      for (const p of protectedSpans(orig)) if (!fixed.includes(p.text)) return false;
+      return true;
+    }
+
+    const TF_VERSIONS = ["3.7.0", "3.5.0", "3.0.2"];
+    const MODELS = {
+      coedit:     { id: "rabden/coedit-large-onnx", kind: "t5", dtype: "q8", mode: "polish", prefix: "", note: "Grammarly CoEdIT-large (CC-BY-NC-4.0, non-commercial). Instruction-following editor, best polish option here. Third-party int8 export." },
+      qwen:       { id: "onnx-community/Qwen2.5-1.5B-Instruct", kind: "llm", mode: "polish", note: "Instruction LLM. Needs WebGPU for acceptable speed. Most creative, also the most likely to over-rewrite." },
+      flan:       { id: "Xenova/flan-t5-base", kind: "t5", mode: "polish", prefix: "", note: "Generic instruction model, not trained for editing. Expect weak rewrites." },
+      tiny:       { id: "rabden/t5-tiny-gec-hone", kind: "t5", dtype: "q8", mode: "grammar", prefix: "", note: "Tiny T5 grammar model. Fast, limited accuracy. Shows blue word-level edits." },
+      t5base:     { id: "Xenova/t5-base-grammar-correction", kind: "t5", mode: "grammar", prefix: "grammar: ", note: "vennify T5-base GEC. Shows blue word-level edits." },
+      "gs-small": { id: "Xenova/grammar-synthesis-small", kind: "t5", mode: "grammar", prefix: "", note: "pszemraj Grammar Synthesis (small). Shows blue word-level edits." },
+      "gs-large": { id: "MOTU01/gwishy-deep-pro", kind: "t5", dtype: "q4", mode: "grammar", prefix: "", note: "flan-t5-large-grammar-synthesis, 4-bit third-party conversion. Shows blue word-level edits." },
+    };
+
+    function currentModelSpec() {
+      const key = document.getElementById("model-select").value;
+      if (key === "custom") {
+        const id = document.getElementById("custom-model-id").value.trim();
+        return id ? { key, id, kind: "t5", mode: "grammar", prefix: document.getElementById("custom-prompt").value } : null;
+      }
+      return { key, ...MODELS[key] };
+    }
+
+    function refreshModelNote() {
+      const key = document.getElementById("model-select").value;
+      document.getElementById("custom-model-box").classList.toggle("hidden", key !== "custom");
+      document.getElementById("model-note").textContent = key === "custom"
+        ? "Needs a Transformers.js-style repo with ONNX files inside onnx/."
+        : MODELS[key].note;
+      const pr = document.getElementById("polish-row");
+      if (pr) pr.classList.toggle("hidden", key === "custom" || MODELS[key].mode !== "polish");
+    }
+    document.getElementById("model-select").addEventListener("change", refreshModelNote);
+    refreshModelNote();
+
+    const POLISH_STYLES = { clearer: "clearer", formal: "more formal", coherent: "better flow", creative: "creative rewrite" };
+    const POLISH_PREFIX = {
+      coedit: { clearer: "Rewrite to make this easier to understand: ", formal: "Write this more formally: ", coherent: "Make this text coherent: ", creative: "Paraphrase this: " },
+      flan:   { clearer: "Rewrite this sentence to be clearer: ", formal: "Rewrite this sentence in a formal academic style: ", coherent: "Rewrite this sentence so that it flows better: ", creative: "Paraphrase this sentence: " },
+    };
+    const POLISH_KEEP = "Keep the exact meaning, terminology, numbers, citations, names and LaTeX unchanged. Output only the rewritten sentence, nothing else.";
+    const POLISH_SYSTEM = {
+      clearer: "You are an academic writing editor. Rewrite the sentence to be clearer and more concise. " + POLISH_KEEP,
+      formal: "You are an academic writing editor. Rewrite the sentence in a more formal academic register. " + POLISH_KEEP,
+      coherent: "You are an academic writing editor. Rewrite the sentence so that it flows better, with smoother word choice and structure. " + POLISH_KEEP,
+      creative: "You are a skilled writer. Rewrite the sentence in a fresher, more engaging way with varied structure. " + POLISH_KEEP,
+    };
+    function cleanOutput(t) {
+      return (t || "").trim().replace(/^(rewritten sentence|rewritten|output|sentence)\s*:\s*/i, "").replace(/^["\u201C](.*)["\u201D]$/s, "$1").trim();
+    }
+    async function correctSentence(text) {
+      const polish = state.modelMode === "polish";
+      if (state.modelKind === "llm") {
+        const system = polish ? POLISH_SYSTEM[state.polishStyle] : "Fix ONLY grammar, spelling and punctuation. Preserve terminology, numbers, citations, names, and LaTeX. Output only the sentence.";
+        const msgs = [{ role: "system", content: system }, { role: "user", content: text }];
+        const res = await state.t5Pipeline(msgs, { max_new_tokens: 260, do_sample: false });
+        const g = res?.[0]?.generated_text;
+        return (Array.isArray(g) ? g.at(-1)?.content : g || "").trim();
+      }
+      const prefix = polish && POLISH_PREFIX[state.modelKey] ? POLISH_PREFIX[state.modelKey][state.polishStyle] : (state.modelPrefix || "");
+      const res = await state.t5Pipeline(prefix + text, { max_new_tokens: polish ? 260 : 200, num_beams: polish ? 2 : 1, do_sample: false });
+      return (res?.[0]?.generated_text || "").trim();
+    }
+
+    // Looser than the grammar check (a rewrite may change wording) but meaning anchors must survive.
+    function acceptablePolish(orig, fixed) {
+      if (!fixed) return false;
+      const norm = (x) => x.replace(/\s+/g, " ").trim().toLowerCase();
+      if (norm(orig) === norm(fixed)) return false;
+      const r = fixed.length / orig.length;
+      if (r < 0.5 || r > 1.7) return false;
+      if (nums(orig) !== nums(fixed)) return false;
+      for (const pr of protectedSpans(orig)) if (!fixed.includes(pr.text)) return false;
+      for (const n of (orig.match(/(?<=\s)[A-Z][a-zA-Z]{2,}/g) || [])) if (!fixed.includes(n)) return false;
+      return true;
+    }
+
+    const t3MemoKey = (text) => `${state.t3Key}|${text}`;
+
+    function buildTier3Issues(doc) {
+      const out = [];
+      if (!state.t3Key) return out;
+      for (const sn of splitSentences(doc)) {
+        const v = t5Memo.get(t3MemoKey(sn.text));
+        if (!v) continue;
+        if (v.mode === "polish") {
+          if (!v.rewrite) continue;
+          const from = sn.from, to = sn.from + sn.text.length;
+          out.push({ from, to, original: sn.text, replacement: v.rewrite, type: "green",
+            badge: "Polish · " + (POLISH_STYLES[v.style] || "rewrite"),
+            reason: "Creative rewrite suggestion. It can shift tone or nuance, so check the meaning before accepting.",
+            engine: "Tier 3", ignoreKey: `${from}:${to}:${sn.text}` });
+        } else {
+          for (const e of v.edits || []) {
+            const from = sn.from + e.from, to = sn.from + e.to;
+            const original = doc.slice(from, to);
+            if (original === e.replacement) continue;
+            out.push({ from, to, original, replacement: e.replacement, type: "blue", badge: "Tier 3 AI",
+              reason: "Suggested by your loaded Tier 3 model.", engine: "Tier 3", ignoreKey: `${from}:${to}:${original}` });
+          }
+        }
+      }
+      return out;
+    }
+
+    function scheduleT5() {
+      if (!state.t5Pipeline || !state.t5Enabled) return;
+      clearTimeout(t5Timer);
+      t5Timer = setTimeout(runT5Pass, 1200);
+    }
+
+    async function runT5Pass() {
+      if (t5Running || !state.t5Pipeline || !view) return;
+      t5Running = true;
+      try {
+        const polish = state.modelMode === "polish";
+        for (const sn of splitSentences(view.state.doc.toString())) {
+          if (!state.t5Pipeline) break;
+          const mk = t3MemoKey(sn.text);
+          if (t5Memo.has(mk)) continue;
+          const words = sn.text.split(/\s+/).length;
+          if (words < (polish ? 6 : 3) || words > 80) { t5Memo.set(mk, { mode: state.modelMode, edits: [], rewrite: null }); continue; }
+          const key = `t3_${state.t3Key}_${hashText(sn.text)}`;
+          let val = await dbGetCache(key);
+          if (!val) {
+            setStatus("checking", "Tier 3 checking...");
+            const raw = cleanOutput(await correctSentence(sn.text));
+            if (polish) val = { mode: "polish", style: state.polishStyle, rewrite: acceptablePolish(sn.text, raw) ? raw : null };
+            else {
+              let edits = raw && acceptable(sn.text, raw) ? diffEdits(sn.text, raw) : [];
+              if (edits.length > Math.max(2, words * 0.4)) edits = [];
+              val = { mode: "grammar", edits };
+            }
+            await dbSetCache(key, val);
+          }
+          t5Memo.set(mk, val);
+          applyIssues();
+        }
+        if (state.t5Pipeline && splitSentences(view.state.doc.toString()).some(x => !t5Memo.has(t3MemoKey(x.text)))) setTimeout(scheduleT5, 300);
+      } catch (err) {
+        console.error("Tier 3 pass failed", err);
+        showToast("Tier 3 error, see console");
+      } finally {
+        t5Running = false;
+        setStatus("ready", "Tier 3 Ready");
+      }
+    }
+
+    // =========================================================
+    // 7. CodeMirror 6 Setup & UI Wiring
     // =========================================================
     const setIssuesEffect = StateEffect.define();
-
     const issuesField = StateField.define({
-      create() {
-        return Decoration.none;
-      },
+      create: () => Decoration.none,
       update(decos, tr) {
         for (const e of tr.effects) {
           if (e.is(setIssuesEffect)) {
             const items = e.value
               .filter(i => state.filter === "all" || i.type === state.filter)
-              .map(i => {
-                const cls = i.type === "red" ? "pf-underline-red" : "pf-underline-blue";
-                return Decoration.mark({ class: cls }).range(i.from, i.to);
-              });
+              .map(i => Decoration.mark({ class: i.type === "red" ? "pf-underline-red" : i.type === "green" ? "pf-underline-green" : "pf-underline-blue" }).range(i.from, i.to));
             return Decoration.set(items, true);
           }
         }
@@ -933,96 +1700,84 @@ Try uploading a .pdf, .docx, .md, or .txt file from the left drawer, or export y
       provide: f => EditorView.decorations.from(f)
     });
 
-    // Click handler to open interactive tooltip popover on underlined text
     const clickUnderlineHandler = EditorView.domEventHandlers({
       click(event, view) {
         const pos = view.posAtCoords({ x: event.clientX, y: event.clientY });
         if (pos == null) return false;
-        const visible = state.issues.filter(i => state.filter === "all" || i.type === state.filter);
-        const hit = visible.find(i => pos >= i.from && pos <= i.to);
-        if (hit) {
-          openPopover(hit, event.clientX, event.clientY);
-          return true;
-        }
+        const hit = state.issues.filter(i => state.filter === "all" || i.type === state.filter).filter(i => pos >= i.from && pos <= i.to).sort((a, b) => (a.to - a.from) - (b.to - b.from))[0];
+        if (hit) { openPopover(hit, event.clientX, event.clientY); return true; }
         closePopover();
         return false;
       }
     });
 
-    // Initialize CodeMirror 6 Editor
-    let view;
-    let checkTimer = null;
-    let saveTimer = null;
+    let view, checkTimer = null, saveTimer = null;
     const wrapCompartment = new Compartment();
 
     function applyZoomUI() {
       const basePx = window.innerWidth >= 768 ? 17 : 16;
-      const computedPx = (basePx * state.zoom) / 100;
-      document.documentElement.style.setProperty("--pf-font-size", `${computedPx.toFixed(1)}px`);
+      document.documentElement.style.setProperty("--pf-font-size", `${((basePx * state.zoom) / 100).toFixed(1)}px`);
       const label = `${state.zoom}%`;
-      const tbReset = document.getElementById("btn-zoom-reset");
-      const drReset = document.getElementById("drawer-zoom-reset");
-      if (tbReset) tbReset.textContent = label;
-      if (drReset) drReset.textContent = label;
+      document.getElementById("btn-zoom-reset").textContent = label;
+      document.getElementById("drawer-zoom-reset").textContent = label;
     }
-
-    function setZoom(nextZoom) {
-      state.zoom = Math.min(200, Math.max(70, nextZoom));
+    function setZoom(next) {
+      state.zoom = Math.min(200, Math.max(70, next));
       localStorage.setItem("pf_zoom", String(state.zoom));
       applyZoomUI();
     }
-
     function applyWrapUI() {
-      const btn = document.getElementById("btn-wrap-toggle");
-      const cb = document.getElementById("toggle-wrap");
+      document.getElementById("toggle-wrap").checked = state.wordWrap;
       const container = document.getElementById("editor-container");
-      if (cb) cb.checked = state.wordWrap;
-      if (container) {
-        container.classList.toggle("wrap-on", state.wordWrap);
-        container.classList.toggle("wrap-off", !state.wordWrap);
-      }
-      if (btn) {
-        if (state.wordWrap) {
-          btn.className = "px-2.5 py-1.5 rounded-xl bg-blue-50 text-blue-700 border border-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800 text-xs font-semibold transition flex items-center gap-1 shrink-0";
-        } else {
-          btn.className = "px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-medium transition flex items-center gap-1 shrink-0";
-        }
+      container.classList.toggle("wrap-on", state.wordWrap);
+      container.classList.toggle("wrap-off", !state.wordWrap);
+      const wb = document.getElementById("btn-wrap-toggle");
+      if (wb) {
+        const on = "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800".split(" ");
+        const off = "bg-white text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700".split(" ");
+        wb.classList.remove(...(state.wordWrap ? off : on));
+        wb.classList.add(...(state.wordWrap ? on : off));
+        wb.setAttribute("aria-pressed", String(state.wordWrap));
       }
     }
-
     function setWordWrap(enabled) {
       state.wordWrap = Boolean(enabled);
       localStorage.setItem("pf_word_wrap", String(state.wordWrap));
       applyWrapUI();
-      if (view) {
-        view.dispatch({
-          effects: wrapCompartment.reconfigure(state.wordWrap ? EditorView.lineWrapping : [])
-        });
-        view.requestMeasure();
-      }
-      showToast(state.wordWrap ? "Word wrap enabled" : "Word wrap disabled");
+      if (view) view.dispatch({ effects: wrapCompartment.reconfigure(state.wordWrap ? EditorView.lineWrapping : []) });
+    }
+
+    function applyIssues() {
+      if (!view) return;
+      const doc = view.state.doc.toString();
+      const t2 = state.gectorEnabled ? buildGectorIssues(doc) : [];
+      const t3 = state.t5Enabled ? buildTier3Issues(doc) : [];
+      state.issues = assemble(doc, state.tier1Issues, t2, t3);
+      view.dispatch({ effects: setIssuesEffect.of(state.issues) });
+      updateStats();
+    }
+
+    async function runCheck() {
+      if (!view) return;
+      setStatus("checking", "Checking...");
+      state.tier1Issues = await analyzeTier1(view.state.doc.toString());
+      applyIssues();
+      setStatus("ready", state.t5Pipeline ? "Tier 3 Ready" : (state.gectorSession ? "GECToR Ready" : "Ready"));
+      scheduleGector();
+      scheduleT5();
     }
 
     async function initEditor() {
       const savedDoc = await dbGetDoc();
-      const initialDoc = savedDoc !== null ? savedDoc : SAMPLE_TEXT;
-
       applyZoomUI();
       applyWrapUI();
 
       view = new EditorView({
         state: EditorState.create({
-          doc: initialDoc,
+          doc: savedDoc ?? SAMPLE_TEXT,
           extensions: [
             history(),
-            keymap.of([
-              ...defaultKeymap,
-              ...historyKeymap,
-              { key: "Mod-=", run: () => { setZoom(state.zoom + 10); return true; } },
-              { key: "Mod-+", run: () => { setZoom(state.zoom + 10); return true; } },
-              { key: "Mod--", run: () => { setZoom(state.zoom - 10); return true; } },
-              { key: "Mod-0", run: () => { setZoom(100); return true; } },
-            ]),
+            keymap.of([...defaultKeymap, ...historyKeymap]),
             wrapCompartment.of(state.wordWrap ? EditorView.lineWrapping : []),
             issuesField,
             clickUnderlineHandler,
@@ -1043,226 +1798,40 @@ Try uploading a .pdf, .docx, .md, or .txt file from the left drawer, or export y
 
       updateStats();
       updateCacheBadge();
-      setStatus("loading", "Loading Harper...");
-      await loadHarper();
+      setStatus("loading", "Loading LingoTweaker...");
+      await loadLingoTweaker();
       runCheck();
     }
 
-    function applyIssues() {
-      const doc = view.state.doc.toString();
-      const ai = state.t5Enabled && state.t5Pipeline ? buildT5Issues(doc) : [];
-      state.issues = assemble(doc, state.ruleIssues, ai);
-      view.dispatch({ effects: setIssuesEffect.of(state.issues) });
-      updateStats();
-    }
-
-    async function runCheck() {
-      if (!view) return;
-      setStatus("checking", "Checking...");
-      state.ruleIssues = await analyzeText(view.state.doc.toString());
-      applyIssues();
-      setStatus("ready", state.t5Pipeline ? "AI Ready" : "Ready");
-      scheduleT5();
-    }
-
-    // ---------- Real T5 grammar-correction pass (runs only after model is loaded) ----------
-        const t5Memo = new Map();   // sentence -> local edits [{from,to,replacement}]
-    let t5Timer = null, t5Running = false;
-
-    function splitSentences(text) {
-      const out = [];
-      const re = /[^.!?\n]+[.!?]*/g;
-      let m;
-      while ((m = re.exec(text))) {
-        const lead = m[0].match(/^\s*/)[0].length;
-        const t = m[0].trim();
-        if (t) out.push({ text: t, from: m.index + lead });
-      }
-      return out;
-    }
-
-    // Word-level diff (LCS) -> minimal edits, so only the changed words are underlined
-    function diffEdits(orig, fixed) {
-      const ow = [...orig.matchAll(/\S+/g)].map(m => ({ w: m[0], from: m.index, to: m.index + m[0].length }));
-      const fw = fixed.split(/\s+/).filter(Boolean);
-      const n = ow.length, m2 = fw.length;
-      const L = Array.from({ length: n + 1 }, () => new Int32Array(m2 + 1));
-      for (let i = n - 1; i >= 0; i--)
-        for (let j = m2 - 1; j >= 0; j--)
-          L[i][j] = ow[i].w === fw[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
-      const edits = [];
-      let i = 0, j = 0;
-      while (i < n || j < m2) {
-        if (i < n && j < m2 && ow[i].w === fw[j]) { i++; j++; continue; }
-        const di = i, dj = j;
-        while ((i < n || j < m2) && !(i < n && j < m2 && ow[i].w === fw[j])) {
-          if (j >= m2 || (i < n && L[i + 1][j] >= L[i][j + 1])) i++; else j++;
-        }
-        const del = ow.slice(di, i), ins = fw.slice(dj, j).join(" ");
-        if (del.length) {
-          edits.push({ from: del[0].from, to: del[del.length - 1].to, replacement: ins });
-        } else if (di > 0) {
-          const prev = ow[di - 1];
-          edits.push({ from: prev.from, to: prev.to, replacement: prev.w + " " + ins });
-        } else if (di < n) {
-          const nx = ow[di];
-          edits.push({ from: nx.from, to: nx.to, replacement: ins + " " + nx.w });
-        }
-      }
-      return edits;
-    }
-
-    const nums = (t) => (t.match(/\d+(?:[.,]\d+)?/g) || []).sort().join("|");
-    function acceptable(orig, fixed) {
-      const r = fixed.length / orig.length;
-      if (r < 0.7 || r > 1.4) return false;                    // rewrite, not a correction
-      if (nums(orig) !== nums(fixed)) return false;             // numbers must not change
-      for (const p of protectedSpans(orig)) if (!fixed.includes(p.text)) return false;   // citations/math/URLs intact
-      const names = (orig.match(/(?<=\s)[A-Z][a-zA-Z]{2,}/g) || []);
-      for (const n of names) if (!fixed.includes(n)) return false;   // proper nouns intact
-      return true;
-    }
-
-    const TF_VERSIONS = ["3.7.0", "3.5.0", "3.0.2"];   // newest first; older ONNX exports need a recent onnxruntime
-    const MODELS = {
-      tiny:     { id: "rabden/t5-tiny-gec-hone", kind: "t5", dtype: "q8", prefix: "",
-                  note: "Tiny T5 grammar model. Very fast, limited accuracy." },
-      t5base:   { id: "Xenova/t5-base-grammar-correction", kind: "t5", prefix: "grammar: ",
-                  note: "vennify T5-base GEC. If it fails with 'unsupported model IR version', the page needs a newer Transformers.js." },
-      "gs-small": { id: "Xenova/grammar-synthesis-small", kind: "t5", prefix: "",
-                  note: "pszemraj Grammar Synthesis (small). Also fixes punctuation and spelling." },
-      "gs-large": { id: "MOTU01/gwishy-deep-pro", kind: "t5", dtype: "q4", prefix: "",
-                  note: "pszemraj flan-t5-large-grammar-synthesis, 4-bit conversion by a third party (MOTU01). Best quality of the T5 options, large download." },
-      coedit:   { id: "rabden/coedit-large-onnx", kind: "t5", dtype: "q8", prefix: "Fix grammatical errors in this sentence: ",
-                  note: "Grammarly CoEdIT-large, int8 export by a third party (rabden). Licence CC-BY-NC-4.0: non-commercial use only." },
-      flan:     { id: "Xenova/flan-t5-base", kind: "t5", prefix: "Fix the grammar of this sentence, change nothing else: ",
-                  note: "Generic instruction model, not trained for grammar correction. Expect misses and odd edits." },
-      qwen:     { id: "onnx-community/Qwen2.5-1.5B-Instruct", kind: "llm",
-                  note: "Instruction LLM. Needs WebGPU for acceptable speed." },
-    };
-    function currentModelSpec() {
-      const key = document.getElementById("model-select").value;
-      if (key === "custom") {
-        const id = document.getElementById("custom-model-id").value.trim();
-        return id ? { key, id, kind: "t5", prefix: document.getElementById("custom-prompt").value } : null;
-      }
-      return { key, ...MODELS[key] };
-    }
-    function refreshModelNote() {
-      const key = document.getElementById("model-select").value;
-      document.getElementById("custom-model-box").classList.toggle("hidden", key !== "custom");
-      document.getElementById("model-note").textContent = key === "custom"
-        ? "Needs a Transformers.js-style repo (ONNX files inside an onnx/ folder). No Gramformer export was found, but you can try your own."
-        : MODELS[key].note;
-    }
-    document.getElementById("model-select").addEventListener("change", refreshModelNote);
-    refreshModelNote();
-
-    async function correctSentence(text) {
-      if (state.modelKind === "llm") {
-        const msgs = [
-          { role: "system", content: "You are a careful academic copy editor. Fix ONLY grammar, spelling and punctuation errors. Do not rephrase, do not change meaning, terminology, numbers, citations, names or LaTeX. If there is no error, return the sentence unchanged. Output only the sentence." },
-          { role: "user", content: text },
-        ];
-        const res = await state.t5Pipeline(msgs, { max_new_tokens: 220, do_sample: false });
-        const g = res?.[0]?.generated_text;
-        return (Array.isArray(g) ? g.at(-1)?.content : g || "").trim();
-      }
-      const res = await state.t5Pipeline((state.modelPrefix || "") + text, { max_new_tokens: 200, num_beams: 1, do_sample: false });
-      return (res?.[0]?.generated_text || "").trim();
-    }
-
-    function buildT5Issues(doc) {
-      const out = [];
-      for (const s of splitSentences(doc)) {
-        const edits = t5Memo.get(s.text);
-        if (!edits) continue;
-        for (const e of edits) {
-          const from = s.from + e.from, to = s.from + e.to;
-          const original = doc.slice(from, to);
-          if (original === e.replacement) continue;
-          const ignoreKey = `${from}:${to}:${original}`;
-          if (state.ignoredKeys.has(ignoreKey)) continue;
-          out.push({ from, to, original, replacement: e.replacement, type: "blue", badge: "AI Grammar",
-            reason: "Suggested by the grammar-correction model running locally in your browser.", engine: "AI", ignoreKey });
-        }
-      }
-      return out;
-    }
-
-    function scheduleT5() {
-      if (!state.t5Pipeline || !state.t5Enabled) return;
-      clearTimeout(t5Timer);
-      t5Timer = setTimeout(runT5Pass, 1200);
-    }
-
-    async function runT5Pass() {
-      if (t5Running || !state.t5Pipeline || !view) return;
-      t5Running = true;
-      try {
-        for (const s of splitSentences(view.state.doc.toString())) {
-          if (t5Memo.has(s.text)) continue;
-          const words = s.text.split(/\s+/).length;
-          if (words < 3 || words > 80) { t5Memo.set(s.text, []); continue; }
-          const key = "m_" + state.modelId + "_" + hashText(s.text);
-          let edits = await dbGetCache(key);
-          if (!edits) {
-            setStatus("checking", "AI checking...");
-            const fixed = await correctSentence(s.text);
-            edits = fixed && acceptable(s.text, fixed) ? diffEdits(s.text, fixed) : [];
-            if (edits.length > Math.max(2, s.text.split(/\s+/).length * 0.4)) edits = [];   // too many edits = over-rewrite
-            await dbSetCache(key, edits);
-          }
-          t5Memo.set(s.text, edits);
-          applyIssues();
-        }
-        // Text edited while a long pass was running? Pick up the new sentences.
-        if (splitSentences(view.state.doc.toString()).some(x => !t5Memo.has(x.text))) setTimeout(scheduleT5, 300);
-      } catch (err) {
-        console.error("T5 pass failed", err);
-        showToast("AI model error — see console");
-      } finally {
-        t5Running = false;
-        setStatus("ready", "AI Ready");
-      }
-    }
-
-    // =========================================================
-    // 5. UI Helpers: Status, Stats, Popover, Toast
-    // =========================================================
     function setStatus(mode, text) {
       const pill = document.getElementById("status-pill");
       const dot = document.getElementById("status-dot");
-      const label = document.getElementById("status-text");
-      label.textContent = text;
-      if (mode === "checking" || mode === "loading") {
-        pill.className = "flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800";
-        dot.className = "w-2 h-2 rounded-full bg-amber-500 animate-pulse";
-      } else {
-        pill.className = "flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800";
-        dot.className = "w-2 h-2 rounded-full bg-emerald-500";
-      }
+      document.getElementById("status-text").textContent = text;
+      pill.className = mode === "checking" || mode === "loading"
+        ? "flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800"
+        : "flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800";
+      dot.className = mode === "checking" || mode === "loading"
+        ? "w-2 h-2 rounded-full bg-amber-500 animate-pulse"
+        : "w-2 h-2 rounded-full bg-emerald-500";
     }
 
     function updateStats() {
       if (!view) return;
       const text = view.state.doc.toString();
       const words = text.trim() ? text.trim().split(/\s+/).length : 0;
-      const chars = text.length;
-      const readMin = Math.max(1, Math.ceil(words / 200));
-
-      const redCount = state.issues.filter(i => i.type === "red").length;
-      const blueCount = state.issues.filter(i => i.type === "blue").length;
-
+      const red = state.issues.filter(i => i.type === "red").length;
+      const blue = state.issues.filter(i => i.type === "blue").length;
+      const green = state.issues.filter(i => i.type === "green").length;
       document.getElementById("stat-words").textContent = words;
-      document.getElementById("stat-chars").textContent = chars;
-      document.getElementById("stat-read").textContent = words ? `${readMin}m` : "0m";
-      document.getElementById("stat-red").textContent = redCount;
-      document.getElementById("stat-blue").textContent = blueCount;
-
-      document.getElementById("count-all").textContent = redCount + blueCount;
-      document.getElementById("count-red").textContent = redCount;
-      document.getElementById("count-blue").textContent = blueCount;
+      document.getElementById("stat-chars").textContent = text.length;
+      document.getElementById("stat-read").textContent = words ? `${Math.max(1, Math.ceil(words / 200))}m` : "0m";
+      document.getElementById("stat-red").textContent = red;
+      document.getElementById("stat-blue").textContent = blue;
+      document.getElementById("stat-green").textContent = green;
+      document.getElementById("count-all").textContent = red + blue + green;
+      document.getElementById("count-red").textContent = red;
+      document.getElementById("count-blue").textContent = blue;
+      document.getElementById("count-green").textContent = green;
     }
 
     let toastTimer = null;
@@ -1274,226 +1843,176 @@ Try uploading a .pdf, .docx, .md, or .txt file from the left drawer, or export y
       toastTimer = setTimeout(() => el.classList.add("hidden"), 2400);
     }
 
-    // Popover Logic
     const popover = document.getElementById("correction-popover");
     function openPopover(issue, x, y) {
       state.activeIssue = issue;
       const badge = document.getElementById("pop-badge");
       badge.textContent = `${issue.engine} · ${issue.badge}`;
-      if (issue.type === "red") {
-        badge.className = "inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-red-100 text-red-700 dark:bg-red-900/50 dark:text-red-300";
-      } else {
-        badge.className = "inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300";
-      }
+      badge.className = issue.type === "red"
+        ? "inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-red-100 text-red-700 dark:bg-red-900/50 dark:text-red-300"
+        : issue.type === "green"
+        ? "inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-green-100 text-green-700 dark:bg-green-900/50 dark:text-green-300"
+        : "inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300";
       document.getElementById("pop-reason").textContent = issue.reason;
       document.getElementById("pop-dict").classList.toggle("hidden", issue.type !== "red" || /\s/.test(issue.original));
       document.getElementById("pop-original").textContent = issue.original;
       document.getElementById("pop-replacement").textContent = issue.replacement;
-
       popover.classList.remove("hidden");
       const popW = Math.min(300, window.innerWidth - 24);
-      const left = Math.max(12, Math.min(x - popW / 2, window.innerWidth - popW - 12));
-      const top = Math.min(y + 18, window.innerHeight - 190);
-      popover.style.left = `${left}px`;
-      popover.style.top = `${Math.max(64, top)}px`;
+      popover.style.left = `${Math.max(12, Math.min(x - popW / 2, window.innerWidth - popW - 12))}px`;
+      popover.style.top = `${Math.max(64, Math.min(y + 18, window.innerHeight - 190))}px`;
     }
-
-    function closePopover() {
-      popover.classList.add("hidden");
-      state.activeIssue = null;
-    }
+    function closePopover() { popover.classList.add("hidden"); state.activeIssue = null; }
 
     document.getElementById("pop-close").addEventListener("click", closePopover);
     document.getElementById("pop-accept").addEventListener("click", () => {
       if (!state.activeIssue || !view) return;
       const { from, to, replacement, original } = state.activeIssue;
-      if (replacement === original) { showToast("No automatic fix — edit manually"); return; }
+      if (replacement === original) { showToast("Edit manually"); return; }
       view.dispatch({ changes: { from, to, insert: replacement } });
       closePopover();
-      showToast(`Accepted "${replacement}"`);
     });
     document.getElementById("pop-dict").addEventListener("click", () => {
       if (!state.activeIssue) return;
       const d = getDict(); d.add(state.activeIssue.original.toLowerCase()); saveDict(d);
-      closePopover(); applyIssues(); showToast("Added to dictionary");
+      closePopover(); applyIssues();
     });
     document.getElementById("pop-ignore").addEventListener("click", () => {
       if (!state.activeIssue) return;
       state.ignoredKeys.add(state.activeIssue.ignoreKey);
-      closePopover();
-      runCheck();
-      showToast("Suggestion ignored");
+      closePopover(); applyIssues();
     });
 
-    // =========================================================
-    // 6. Toolbar Actions (Accept All, Copy, Paste, Select All, Filters)
-    // =========================================================
-    document.getElementById("btn-accept-all").addEventListener("click", () => {
-      if (!view) return;
-      const targets = state.issues
-        .filter(i => state.filter === "all" || i.type === state.filter)
-        .sort((a, b) => b.from - a.from); // apply back-to-front so offsets stay valid
-
-      if (!targets.length) {
-        showToast("No issues to fix!");
-        return;
-      }
-      const changes = targets.map(i => ({ from: i.from, to: i.to, insert: i.replacement }));
-      view.dispatch({ changes });
-      showToast(`Fixed ${targets.length} issue${targets.length > 1 ? "s" : ""}`);
+    // Event bindings
+    document.getElementById("toggle-tier1").addEventListener("change", (e) => { state.tier1Enabled = e.target.checked; runCheck(); });
+    document.getElementById("toggle-gector").addEventListener("change", (e) => { state.gectorEnabled = e.target.checked; applyIssues(); });
+    document.getElementById("toggle-t5").addEventListener("change", (e) => { state.t5Enabled = e.target.checked; applyIssues(); });
+    document.getElementById("btn-load-gector").addEventListener("click", loadGector);
+    document.getElementById("btn-run-gector").addEventListener("click", scanGector);
+    document.getElementById("btn-lingo-pack").addEventListener("click", () => document.getElementById("lingo-pack-input").click());
+    document.getElementById("lingo-pack-input").addEventListener("change", async (e) => {
+      const files = [...e.target.files];
+      e.target.value = "";
+      if (files.length) await installLingoPacks(files);
     });
-
-    document.getElementById("btn-copy").addEventListener("click", () => {
-      if (!view) return;
-      const text = view.state.doc.toString();
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand("copy");
-        showToast("Copied to clipboard");
-      } catch {
-        showToast("Copy failed");
-      }
-      document.body.removeChild(ta);
+    document.getElementById("gector-preset").addEventListener("change", (e) => document.getElementById("gector-custom").classList.toggle("hidden", e.target.value !== "custom"));
+    document.getElementById("polish-style").addEventListener("change", (e) => {
+      state.polishStyle = e.target.value;
+      if (state.t5Pipeline && state.modelMode === "polish") { state.t3Key = `${state.modelId}|polish|${state.polishStyle}`; applyIssues(); scheduleT5(); }
     });
+    document.getElementById("btn-unload-ml").addEventListener("click", async () => { await unloadAllML(); applyIssues(); showToast("ML models unloaded"); });
 
-    document.getElementById("btn-paste").addEventListener("click", async () => {
-      if (!view) return;
-      try {
-        const text = await navigator.clipboard.readText();
-        if (text) {
-          const sel = view.state.selection.main;
-          view.dispatch({ changes: { from: sel.from, to: sel.to, insert: text } });
-          showToast("Pasted from clipboard");
-        }
-      } catch {
-        showToast("Use Ctrl+V / Cmd+V to paste");
-      }
-    });
-
-    document.getElementById("btn-select-all").addEventListener("click", () => {
-      if (!view) return;
-      view.dispatch({ selection: { anchor: 0, head: view.state.doc.length } });
-      view.focus();
-    });
-
-    document.getElementById("btn-undo").addEventListener("click", () => view && undo(view));
-    document.getElementById("btn-redo").addEventListener("click", () => view && redo(view));
-
-    // Word Wrap & Zoom Event Listeners
-    document.getElementById("btn-wrap-toggle").addEventListener("click", () => setWordWrap(!state.wordWrap));
-    document.getElementById("toggle-wrap").addEventListener("change", (e) => setWordWrap(e.target.checked));
-
-    document.getElementById("btn-zoom-in").addEventListener("click", () => setZoom(state.zoom + 10));
-    document.getElementById("btn-zoom-out").addEventListener("click", () => setZoom(state.zoom - 10));
-    document.getElementById("btn-zoom-reset").addEventListener("click", () => { setZoom(100); showToast("Zoom reset to 100%"); });
-
-    document.getElementById("drawer-zoom-in").addEventListener("click", () => setZoom(state.zoom + 10));
-    document.getElementById("drawer-zoom-out").addEventListener("click", () => setZoom(state.zoom - 10));
-    document.getElementById("drawer-zoom-reset").addEventListener("click", () => { setZoom(100); showToast("Zoom reset to 100%"); });
-
-    document.querySelectorAll(".filter-pill").forEach(btn => {
-      btn.addEventListener("click", () => {
-        state.filter = btn.dataset.filter;
-        document.querySelectorAll(".filter-pill").forEach(p => {
-          p.className = "filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 transition whitespace-nowrap " +
-            (p.dataset.filter === "red" ? "text-red-600 dark:text-red-400" : p.dataset.filter === "blue" ? "text-blue-600 dark:text-blue-400" : "text-slate-700 dark:text-slate-200");
-        });
-        btn.className = "filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white dark:bg-white dark:text-slate-900 transition whitespace-nowrap";
-        if (view) view.dispatch({ effects: setIssuesEffect.of(state.issues) });
-      });
-    });
-
-    // =========================================================
-    // 7. Drawer Controls, Toggles, T5 Loader, Theme
-    // =========================================================
-    const drawer = document.getElementById("sidebar-drawer");
-    const backdrop = document.getElementById("drawer-backdrop");
-
-    function openDrawer() {
-      drawer.classList.remove("-translate-x-full");
-      backdrop.classList.remove("opacity-0", "pointer-events-none");
-    }
-    function closeDrawer() {
-      drawer.classList.add("-translate-x-full");
-      backdrop.classList.add("opacity-0", "pointer-events-none");
-    }
-
-    document.getElementById("menu-toggle-btn").addEventListener("click", openDrawer);
-    document.getElementById("drawer-close-btn").addEventListener("click", closeDrawer);
-    backdrop.addEventListener("click", closeDrawer);
-
-    document.getElementById("toggle-harper").addEventListener("change", (e) => {
-      state.harperEnabled = e.target.checked;
-      runCheck();
-    });
-    document.getElementById("toggle-t5").addEventListener("change", (e) => {
-      state.t5Enabled = e.target.checked;
-      runCheck();
-    });
-
-    document.getElementById("btn-clear-cache").addEventListener("click", dbClearCache);
-
-    // Load T5 model: really downloads it with Transformers.js (no fake progress)
     document.getElementById("btn-load-t5").addEventListener("click", async () => {
       const spec = currentModelSpec();
       if (!spec) { showToast("Enter a model ID first"); return; }
-      if (state.t5Pipeline && state.modelId === spec.id) { showToast("Model already loaded"); return; }
+      if (state.t5Pipeline && state.modelId === spec.id) { showToast("Tier 3 model already loaded"); return; }
       const wrap = document.getElementById("t5-progress-wrap");
       const bar = document.getElementById("t5-progress-bar");
       const label = document.getElementById("t5-progress-label");
-      const btnText = document.getElementById("btn-load-t5-text");
       wrap.classList.remove("hidden");
       bar.style.width = "2%";
-      label.textContent = "Loading Transformers.js...";
-      setStatus("loading", "Loading T5...");
-
+      setStatus("loading", "Loading Tier 3...");
       const files = {};
       try {
+        await unloadAllML();
         let tf = null, tfErr = null;
         for (const v of TF_VERSIONS) {
           try { tf = await import(`https://esm.sh/@huggingface/transformers@${v}`); break; }
-          catch (e) { tfErr = e; console.warn("Transformers.js " + v + " failed to import", e); }
+          catch (e) { tfErr = e; }
         }
         if (!tf) throw tfErr;
         tf.env.allowLocalModels = false;
-        const mid = spec.id, mkind = spec.kind;
         const hasGPU = !!navigator.gpu;
-        const opts = mkind === "llm"
+        const opts = spec.kind === "llm"
           ? { device: hasGPU ? "webgpu" : "wasm", dtype: hasGPU ? "q4f16" : "q4" }
           : (spec.dtype ? { dtype: spec.dtype } : {});
-        state.t5Pipeline = null; t5Memo.clear();
-        state.t5Pipeline = await tf.pipeline(mkind === "llm" ? "text-generation" : "text2text-generation", mid, {
+        t5Memo.clear();
+        state.t5Pipeline = await tf.pipeline(spec.kind === "llm" ? "text-generation" : "text2text-generation", spec.id, {
           ...opts,
           progress_callback: (p) => {
             if (p.status === "progress" && p.file) {
               files[p.file] = p.progress || 0;
-              const vals = Object.values(files);
-              const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+              const avg = Object.values(files).reduce((a, b) => a + b, 0) / Object.values(files).length;
               bar.style.width = `${Math.max(2, avg).toFixed(0)}%`;
               label.textContent = `Downloading model... ${avg.toFixed(0)}%`;
             }
           }
         });
         bar.style.width = "100%";
-        state.modelId = mid; state.modelKind = mkind; state.modelPrefix = spec.prefix || "";
-        label.textContent = "Grammar model ready";
-        btnText.textContent = "AI Model Loaded";
-        setStatus("ready", "AI Ready");
-        showToast("AI model loaded");
+        state.modelId = spec.id; state.modelKind = spec.kind; state.modelPrefix = spec.prefix || "";
+        state.modelKey = spec.key; state.modelMode = spec.mode || "grammar";
+        state.polishStyle = document.getElementById("polish-style").value;
+        state.t3Key = `${spec.id}|${state.modelMode}|${state.modelMode === "polish" ? state.polishStyle : "g"}`;
+        document.getElementById("btn-load-t5-text").textContent = "Tier 3 Model Loaded";
+        label.textContent = "Tier 3 ready";
+        setStatus("ready", "Tier 3 Ready");
         scheduleT5();
       } catch (err) {
         console.error(err);
         state.t5Pipeline = null;
-        bar.style.width = "0%";
-        label.textContent = "Failed to load: " + (String(err && err.message || err).slice(0, 140)) + " — rules still work.";
+        label.textContent = "Failed to load — Tiers 1 & 2 still work.";
         setStatus("ready", "Ready");
-        showToast("Model failed to load");
       }
+    });
+
+    document.getElementById("btn-accept-all").addEventListener("click", () => {
+      if (!view) return;
+      const targets = state.issues.filter(i => state.filter === "all" ? i.type !== "green" : i.type === state.filter).sort((a, b) => b.from - a.from);
+      if (!targets.length) { showToast("No issues to fix"); return; }
+      view.dispatch({ changes: targets.map(i => ({ from: i.from, to: i.to, insert: i.replacement })) });
+      showToast(`Fixed ${targets.length} issue${targets.length > 1 ? "s" : ""}`);
+    });
+
+    document.querySelectorAll(".filter-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.filter = btn.dataset.filter;
+        document.querySelectorAll(".filter-pill").forEach(p => {
+          p.className = "filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 transition whitespace-nowrap " +
+            (p.dataset.filter === "red" ? "text-red-600 dark:text-red-400" : p.dataset.filter === "blue" ? "text-blue-600 dark:text-blue-400" : p.dataset.filter === "green" ? "text-green-600 dark:text-green-400" : "text-slate-700 dark:text-slate-200");
+        });
+        btn.className = "filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white dark:bg-white dark:text-slate-900 transition whitespace-nowrap";
+        applyIssues();
+      });
+    });
+
+    const drawer = document.getElementById("sidebar-drawer");
+    const backdrop = document.getElementById("drawer-backdrop");
+    document.getElementById("menu-toggle-btn").addEventListener("click", () => { drawer.classList.remove("-translate-x-full"); backdrop.classList.remove("opacity-0", "pointer-events-none"); });
+    document.getElementById("drawer-close-btn").addEventListener("click", () => { drawer.classList.add("-translate-x-full"); backdrop.classList.add("opacity-0", "pointer-events-none"); });
+    backdrop.addEventListener("click", () => { drawer.classList.add("-translate-x-full"); backdrop.classList.add("opacity-0", "pointer-events-none"); });
+
+    document.getElementById("btn-undo").addEventListener("click", () => view && undo(view));
+    document.getElementById("btn-redo").addEventListener("click", () => view && redo(view));
+    document.getElementById("btn-wrap-toggle").addEventListener("click", () => setWordWrap(!state.wordWrap));
+    document.getElementById("toggle-wrap").addEventListener("change", (e) => setWordWrap(e.target.checked));
+    document.getElementById("btn-zoom-in").addEventListener("click", () => setZoom(state.zoom + 10));
+    document.getElementById("btn-zoom-out").addEventListener("click", () => setZoom(state.zoom - 10));
+    document.getElementById("btn-zoom-reset").addEventListener("click", () => setZoom(100));
+    document.getElementById("drawer-zoom-in").addEventListener("click", () => setZoom(state.zoom + 10));
+    document.getElementById("drawer-zoom-out").addEventListener("click", () => setZoom(state.zoom - 10));
+    document.getElementById("drawer-zoom-reset").addEventListener("click", () => setZoom(100));
+    document.getElementById("btn-clear-cache").addEventListener("click", dbClearCache);
+    document.getElementById("btn-theme-toggle").addEventListener("click", () => {
+      const isDark = document.documentElement.classList.toggle("dark");
+      document.getElementById("theme-label").textContent = isDark ? "Light Mode" : "Dark Mode";
+    });
+
+    document.getElementById("btn-copy").addEventListener("click", () => {
+      if (!view) return;
+      navigator.clipboard?.writeText(view.state.doc.toString()).catch(() => {});
+      showToast("Copied");
+    });
+    document.getElementById("btn-paste").addEventListener("click", async () => {
+      if (!view) return;
+      try {
+        const text = await navigator.clipboard.readText();
+        if (text) view.dispatch({ changes: { from: view.state.selection.main.from, to: view.state.selection.main.to, insert: text } });
+      } catch { showToast("Use Ctrl+V / Cmd+V"); }
+    });
+    document.getElementById("btn-select-all").addEventListener("click", () => {
+      if (!view) return;
+      view.dispatch({ selection: { anchor: 0, head: view.state.doc.length } });
+      view.focus();
     });
 
     const BENCH = [
@@ -1502,159 +2021,103 @@ Try uploading a .pdf, .docx, .md, or .txt file from the left drawer, or export y
       ["i think this method is robust.", ["i"]],
       ["The results was significant at the 5% level.", ["was"]],
       ["Each of the participants were given a questionnaire.", ["were"]],
-      ["This is an experiment on a alot of samples.", ["a alot", "alot"]],
-      ["We don't use a lot of data in this study.", ["don't", "a lot of"]],
       ["It occured untill the end of the run.", ["occured", "untill"]],
+      ["We don't use a lot of data in this study.", ["don't", "a lot of"]],
       ["Due to the fact that the sample is small, we are cautious.", ["Due to the fact that"]],
+      ["My brother have two cat.", ["have", "cat"]],
       ["The proposed method outperforms the baseline (Smith et al., 2020).", []],
       ["Let $x_i$ denote the i-th sample, see https://example.org/data.", []],
       ["As shown in [12], the loss decreases monotonically.", []],
       ["We trained the model for 10 epochs with a batch size of 32.", []],
       ["The results suggest that dropout reduces overfitting.", []],
       ["Zhang et al. (2019) report a similar trend.", []],
-      ["The optimizer was configured as described in \\cite{kingma2015}.", []],
     ];
     document.getElementById("btn-bench").addEventListener("click", async () => {
       const out = document.getElementById("bench-out");
       out.textContent = "Running...";
       let tp = 0, fp = 0, fn = 0;
-      const misses = [];
+      const notes = [];
       for (const [text, errs] of BENCH) {
-        const base = await analyzeText(text);
-        const issues = assemble(text, base, []);
+        const t1 = await analyzeTier1(text);
+        const t2 = [];
+        if (state.gectorSession && state.gector) {
+          for (const sn of splitSentences(text)) {
+            for (const e of await gectorEditsForSentence(sn.text)) {
+              const from = sn.from + e.from, to = sn.from + e.to;
+              t2.push({ from, to, original: text.slice(from, to), replacement: e.replacement, type: "red", badge: e.badge, reason: e.reason, engine: "GECToR", ignoreKey: `${from}:${to}` });
+            }
+          }
+        }
+        const issues = assemble(text, t1, t2, []).filter(i => i.type !== "green");
         const spans = errs.map(e => { const i = text.indexOf(e); return { from: i, to: i + e.length, e }; });
         const hit = new Set();
         for (const iss of issues) {
           const k = spans.findIndex(sp => iss.from < sp.to && iss.to > sp.from);
-          if (k >= 0) { hit.add(k); } else { fp++; misses.push("FP: " + iss.original); }
+          if (k >= 0) hit.add(k); else { fp++; notes.push("false flag: " + iss.original); }
         }
         tp += hit.size;
-        spans.forEach((sp, k) => { if (!hit.has(k)) { fn++; misses.push("missed: " + sp.e); } });
+        spans.forEach((sp, k) => { if (!hit.has(k)) { fn++; notes.push("missed: " + sp.e); } });
       }
       const P = tp / Math.max(1, tp + fp), R = tp / Math.max(1, tp + fn);
       const F = (1.25 * P * R) / Math.max(1e-9, 0.25 * P + R);
-      out.innerHTML = `Precision <b>${P.toFixed(2)}</b> · Recall <b>${R.toFixed(2)}</b> · F0.5 <b>${F.toFixed(2)}</b><br>TP ${tp} · FP ${fp} · FN ${fn} (${BENCH.length} sentences)<br>${misses.slice(0, 8).join("<br>")}`;
+      const tiers = "Tier 1" + (state.gectorSession ? " + Tier 2" : "");
+      out.innerHTML = `${tiers}: precision <b>${P.toFixed(2)}</b> · recall <b>${R.toFixed(2)}</b> · F0.5 <b>${F.toFixed(2)}</b><br>TP ${tp} · FP ${fp} · FN ${fn} (${BENCH.length} sentences)<br>${notes.slice(0, 8).join("<br>")}`;
     });
 
-    // Dark Mode Toggle
-    document.getElementById("btn-theme-toggle").addEventListener("click", () => {
-      const html = document.documentElement;
-      const isDark = html.classList.toggle("dark");
-      document.getElementById("theme-label").textContent = isDark ? "Light Mode" : "Dark Mode";
-    });
-
-    // =========================================================
-    // 8. File Upload (.md, .txt, .docx, .pdf)
-    // =========================================================
     document.getElementById("file-upload-input").addEventListener("change", async (e) => {
       const file = e.target.files?.[0];
       if (!file || !view) return;
-      const name = file.name.toLowerCase();
-      setStatus("loading", "Parsing...");
-
-      try {
-        let extracted = "";
-        if (name.endsWith(".md") || name.endsWith(".txt")) {
-          extracted = await file.text();
-        } else if (name.endsWith(".docx") && window.mammoth) {
-          const buf = await file.arrayBuffer();
-          const res = await window.mammoth.extractRawText({ arrayBuffer: buf });
-          extracted = res.value;
-        } else if (name.endsWith(".pdf") && window.pdfjsLib) {
-          window.pdfjsLib.GlobalWorkerOptions.workerSrc =
-            "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-          const buf = await file.arrayBuffer();
-          const pdf = await window.pdfjsLib.getDocument({ data: buf }).promise;
-          const pages = [];
-          for (let p = 1; p <= pdf.numPages; p++) {
-            const page = await pdf.getPage(p);
-            const content = await page.getTextContent();
-            pages.push(content.items.map(item => item.str).join(" "));
-          }
-          extracted = pages.join("\n\n");
-        } else {
-          extracted = await file.text();
-        }
-
-        if (extracted.trim()) {
-          view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: extracted } });
-          showToast(`Imported ${file.name}`);
-          closeDrawer();
-        } else {
-          showToast("No readable text found");
-        }
-      } catch (err) {
-        console.error(err);
-        showToast("Failed to parse file");
-      } finally {
-        setStatus("ready", "Ready");
-        e.target.value = "";
-      }
+      const text = await file.text();
+      if (text.trim()) view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: text } });
+      e.target.value = "";
     });
 
-    // =========================================================
-    // 9. Export (.md, .docx, .pdf)
-    // =========================================================
     function triggerDownload(blob, filename) {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
+      a.href = url; a.download = filename; a.click();
       URL.revokeObjectURL(url);
     }
-
     document.getElementById("btn-export-md").addEventListener("click", () => {
       if (!view) return;
-      const blob = new Blob([view.state.doc.toString()], { type: "text/markdown;charset=utf-8" });
-      triggerDownload(blob, "proofflow-document.md");
-      showToast("Exported Markdown (.md)");
+      triggerDownload(new Blob([view.state.doc.toString()], { type: "text/markdown" }), "proofflow-document.md");
     });
-
     document.getElementById("btn-export-docx").addEventListener("click", async () => {
-      if (!view) return;
-      if (!window.JSZip) { showToast("DOCX library not loaded yet"); return; }
+      if (!view || !window.JSZip) return;
       const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-      const paras = view.state.doc.toString().split("\n").map(line =>
-        `<w:p><w:r><w:t xml:space="preserve">${esc(line)}</w:t></w:r></w:p>`).join("");
+      const paras = view.state.doc.toString().split("\n").map(l => `<w:p><w:r><w:t xml:space="preserve">${esc(l)}</w:t></w:r></w:p>`).join("");
       const zip = new window.JSZip();
-      zip.file("[Content_Types].xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`);
-      zip.file("_rels/.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`);
-      zip.file("word/document.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${paras}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>`);
-      const blob = await zip.generateAsync({ type: "blob", mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
-      triggerDownload(blob, "proofflow-document.docx");
-      showToast("Exported Word (.docx)");
+      zip.file("[Content_Types].xml", `<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`);
+      zip.file("_rels/.rels", `<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`);
+      zip.file("word/document.xml", `<?xml version="1.0" encoding="UTF-8"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${paras}</w:body></w:document>`);
+      triggerDownload(await zip.generateAsync({ type: "blob" }), "proofflow-document.docx");
     });
-
     document.getElementById("btn-export-pdf").addEventListener("click", () => {
       if (!view) return;
-      const text = view.state.doc.toString();
       if (window.jspdf?.jsPDF) {
         const doc = new window.jspdf.jsPDF({ unit: "pt", format: "a4" });
-        const margin = 48;
-        const maxWidth = doc.internal.pageSize.getWidth() - margin * 2;
-        doc.setFont("helvetica", "normal");
-        doc.setFontSize(12);
-        const lines = doc.splitTextToSize(text, maxWidth);
-        let y = margin;
-        for (const line of lines) {
-          if (y > doc.internal.pageSize.getHeight() - margin) {
-            doc.addPage();
-            y = margin;
-          }
-          doc.text(line, margin, y);
-          y += 18;
-        }
+        const lines = doc.splitTextToSize(view.state.doc.toString(), doc.internal.pageSize.getWidth() - 96);
+        doc.text(lines, 48, 48);
         doc.save("proofflow-document.pdf");
-        showToast("Exported PDF (.pdf)");
-      } else {
-        window.print();
-      }
+      } else window.print();
     });
 
-    // Boot application
+    document.getElementById("btn-log-copy").addEventListener("click", async () => {
+      const text = (window.__pfBuf || []).join("\n");
+      try { await navigator.clipboard.writeText(text); showToast("Log copied"); }
+      catch {
+        const pre = document.getElementById("debug-log");
+        const r = document.createRange(); r.selectNodeContents(pre);
+        const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+        showToast("Log selected: long-press to copy");
+      }
+    });
+    document.getElementById("btn-log-clear").addEventListener("click", () => {
+      (window.__pfBuf || []).length = 0;
+      document.getElementById("debug-log").textContent = "";
+    });
+    if (window.__pfBuf) window.__pfLogPush("info", ["Log ready (" + window.__pfBuf.length + " earlier lines)"]);
+
     initEditor();
   </script>
 </body>
