@@ -26,6 +26,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
 
   <style>
     * { -webkit-tap-highlight-color: transparent; }
@@ -107,7 +108,8 @@
 
     /* Grammarly-style Wavy Underlines */
     .pf-underline-red {
-      text-decoration: underline wavy #ef4444;
+      text-decoration: underline wavy #ef4444 !important;
+      text-decoration-skip-ink: none;
       text-decoration-thickness: 2px;
       text-underline-offset: 4px;
       background-color: rgba(239, 68, 68, 0.08);
@@ -123,7 +125,8 @@
     }
 
     .pf-underline-blue {
-      text-decoration: underline wavy #3b82f6;
+      text-decoration: underline wavy #3b82f6 !important;
+      text-decoration-skip-ink: none;
       text-decoration-thickness: 2px;
       text-underline-offset: 4px;
       background-color: rgba(59, 130, 246, 0.08);
@@ -274,9 +277,9 @@
             <div>
               <div class="text-sm font-semibold flex items-center gap-1.5">
                 <span class="w-2 h-2 rounded-full bg-red-500"></span>
-                Harper Rules
+                Spelling & Grammar
               </div>
-              <div class="text-[11px] text-slate-500 dark:text-slate-400">Spelling & basic grammar</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">Rule-based (regex), instant</div>
             </div>
             <input id="toggle-harper" type="checkbox" checked class="w-4 h-4 accent-red-500 rounded cursor-pointer">
           </label>
@@ -285,20 +288,25 @@
             <div>
               <div class="text-sm font-semibold flex items-center gap-1.5">
                 <span class="w-2 h-2 rounded-full bg-blue-500"></span>
-                T5 GEC AI
+                Style & AI Grammar
               </div>
-              <div class="text-[11px] text-slate-500 dark:text-slate-400">Clarity, style & rewriting</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">Academic style rules + AI model once loaded</div>
             </div>
             <input id="toggle-t5" type="checkbox" checked class="w-4 h-4 accent-blue-500 rounded cursor-pointer">
           </label>
 
           <!-- Load T5 Model Button & Progress -->
           <div class="space-y-2">
+            <select id="model-select" class="w-full py-2 px-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-medium">
+              <option value="visheratin/t5-efficient-mini-grammar-correction|t5">Fast · T5-mini GEC (~100 MB)</option>
+              <option value="Xenova/flan-t5-base|flan">Balanced · Flan-T5-base (~250 MB+)</option>
+              <option value="onnx-community/Qwen2.5-1.5B-Instruct|llm">Best · Qwen2.5-1.5B (~1 GB, WebGPU)</option>
+            </select>
             <button id="btn-load-t5" class="w-full py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white text-xs font-semibold flex items-center justify-center gap-2 transition shadow-sm">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/>
               </svg>
-              <span id="btn-load-t5-text">Load T5 Model (Transformers.js)</span>
+              <span id="btn-load-t5-text">Load AI Grammar Model</span>
             </button>
             <div id="t5-progress-wrap" class="hidden space-y-1">
               <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-1.5 overflow-hidden">
@@ -321,6 +329,14 @@
           <button id="btn-clear-cache" class="w-full py-2 px-3 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium transition">
             Clear Cache
           </button>
+        </section>
+
+        <!-- Benchmark -->
+        <section class="bg-slate-50 dark:bg-slate-800/60 rounded-2xl p-3.5 border border-slate-200/80 dark:border-slate-700/60 space-y-2">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Self-Test</h3>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Runs the rule engines on a small built-in test set and reports precision / recall. The AI model is not included.</p>
+          <button id="btn-bench" class="w-full py-2 px-3 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium transition">Run benchmark</button>
+          <div id="bench-out" class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed"></div>
         </section>
 
         <!-- Upload Document Section -->
@@ -473,6 +489,7 @@
       <button id="pop-accept" class="flex-1 py-2 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition shadow-sm">
         Accept
       </button>
+      <button id="pop-dict" class="hidden py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs font-medium transition">+ Dictionary</button>
       <button id="pop-ignore" class="py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs font-medium transition">
         Ignore
       </button>
@@ -486,10 +503,11 @@
 
   <!-- Main Application Script (ESM for CodeMirror 6) -->
   <script type="module">
+    // All CodeMirror packages are pinned to ONE copy of @codemirror/state / view.
+    // (Mixed copies cause "Unrecognized extension value" and the underlines never render.)
     import { EditorState, StateEffect, StateField, Compartment } from "https://esm.sh/@codemirror/state@6.4.1";
-    import { EditorView, Decoration, keymap } from "https://esm.sh/@codemirror/view@6.28.1";
-    import { defaultKeymap, history, historyKeymap, undo, redo } from "https://esm.sh/@codemirror/commands@6.6.0";
-    import { linter } from "https://esm.sh/@codemirror/lint@6.8.1";
+    import { EditorView, Decoration, keymap } from "https://esm.sh/@codemirror/view@6.28.1?deps=@codemirror/state@6.4.1";
+    import { defaultKeymap, history, historyKeymap, undo, redo } from "https://esm.sh/@codemirror/commands@6.6.0?deps=@codemirror/state@6.4.1,@codemirror/view@6.28.1";
 
     // =========================================================
     // 1. Default Sample Text (Rich with Red & Blue issues)
@@ -633,7 +651,119 @@ Try uploading a .pdf, .docx, .md, or .txt file from the left drawer, or export y
       { regex: /\bvery unique\b/gi, replacement: "unique", badge: "Style", reason: "'Unique' is an absolute adjective; 'very' is redundant." },
       { regex: /\bmake a decision\b/gi, replacement: "decide", badge: "Clarity", reason: "Strong verbs like 'decide' improve readability." },
       { regex: /\bin the event that\b/gi, replacement: "if", badge: "Conciseness", reason: "Use 'if' to keep the sentence concise." },
+      { regex: /\b(?:a )?lots? of\b/gi, replacement: "many", badge: "Academic register", reason: "Informal quantifier. Prefer 'many', 'much' or a specific amount in academic writing." },
+      { regex: /\bgonna\b/gi, replacement: "going to", badge: "Academic register", reason: "Informal contraction." },
+      { regex: /\bwanna\b/gi, replacement: "want to", badge: "Academic register", reason: "Informal contraction." },
+      { regex: /\bkinda\b/gi, replacement: "somewhat", badge: "Academic register", reason: "Informal wording." },
+      { regex: /\bmore and more\b/gi, replacement: "increasingly", badge: "Conciseness", reason: "'Increasingly' is more concise." },
+      { regex: /\bin spite of the fact that\b/gi, replacement: "although", badge: "Conciseness", reason: "Wordy phrase." },
+      { regex: /\bwith regard to\b/gi, replacement: "regarding", badge: "Conciseness", reason: "Shorter alternative." },
     ];
+    for (const [c, f] of [["don't","do not"],["doesn't","does not"],["didn't","did not"],["can't","cannot"],["won't","will not"],
+      ["isn't","is not"],["aren't","are not"],["wasn't","was not"],["weren't","were not"],["couldn't","could not"],
+      ["shouldn't","should not"],["wouldn't","would not"],["hasn't","has not"],["haven't","have not"]]) {
+      T5_STYLE_RULES.push({ regex: new RegExp("\\b" + c.replace("'", "['\u2019]") + "\\b", "gi"), replacement: f,
+        badge: "Academic register", reason: "Contractions are usually avoided in formal academic writing." });
+    }
+
+    // ---------- Harper (real grammar engine, WASM). Falls back to regex rules if it cannot load ----------
+    let harper = null;
+    async function loadHarper() {
+      try {
+        const mod = await Promise.race([
+          import("https://esm.sh/harper.js"),
+          new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 20000)),
+        ]);
+        const bin = mod.binaryInlined || mod.binary;
+        const l = new mod.LocalLinter({ binary: bin });
+        await l.setup();
+        harper = l;
+        showToast("Harper engine ready");
+      } catch (err) {
+        console.warn("Harper unavailable, using fallback rules", err);
+        harper = null;
+        showToast("Harper unavailable — using basic rules");
+      }
+    }
+
+    async function harperIssues(chunk) {
+      const out = [];
+      const lints = await harper.lint(chunk);
+      for (const l of lints) {
+        const sp = l.span();
+        const from = sp.start, to = sp.end;
+        const original = chunk.slice(from, to);
+        let replacement = original;
+        try {
+          const sg = l.suggestions();
+          if (sg.length) {
+            const k = sg[0].kind();
+            const t = sg[0].get_replacement_text();
+            replacement = k === 1 ? "" : k === 2 ? original + t : t;
+          }
+        } catch {}
+        let kindName = "Grammar";
+        try { kindName = l.lint_kind_pretty(); } catch {}
+        const soft = /style|readab|enhanc|word ?choice|redundan|repetit|regional|formal/i.test(kindName);
+        out.push({ localFrom: from, localTo: to, original, replacement, type: soft ? "blue" : "red",
+          badge: kindName, reason: l.message(), engine: "Harper" });
+      }
+      return out;
+    }
+
+    // ---------- Academic layer: protected spans, dictionary, register & consistency ----------
+    const PROTECT_PATTERNS = [
+      /```[\s\S]*?```/g, /`[^`\n]+`/g, /\$\$[\s\S]*?\$\$/g, /\$[^$\n]+\$/g,
+      /\\[A-Za-z]+\*?(?:\[[^\]\n]*\])*(?:\{[^{}\n]*\})*/g,
+      /https?:\/\/[^\s)]+/g, /\b10\.\d{4,9}\/[^\s)]+/g,
+      /\[\d+(?:\s*[,\u2013-]\s*\d+)*\]/g,
+      /\([A-Z][^()\n]{0,80}?,?\s(?:1[89]|20)\d{2}[a-z]?(?:[;,][^()\n]{0,80}?)?\)/g,
+      /\b[A-Z][A-Za-z-]+ et al\.?/g,
+    ];
+    function protectedSpans(text) {
+      const res = [];
+      for (const re of PROTECT_PATTERNS) {
+        re.lastIndex = 0;
+        let m;
+        while ((m = re.exec(text))) { res.push({ from: m.index, to: m.index + m[0].length, text: m[0] }); if (m[0].length === 0) re.lastIndex++; }
+      }
+      return res;
+    }
+    const getDict = () => { try { return new Set(JSON.parse(localStorage.getItem("pf_dict") || "[]")); } catch { return new Set(); } };
+    const saveDict = (set) => { try { localStorage.setItem("pf_dict", JSON.stringify([...set])); } catch {} };
+
+    const SUFFIX = "(?:e|es|ed|ing|ation|ations|er|ers)";
+    const SPELL_PAIRS = [["organiz","organis",SUFFIX],["recogniz","recognis",SUFFIX],["summariz","summaris",SUFFIX],["utiliz","utilis",SUFFIX],
+      ["generaliz","generalis",SUFFIX],["minimiz","minimis",SUFFIX],["maximiz","maximis",SUFFIX],["normaliz","normalis",SUFFIX],
+      ["standardiz","standardis",SUFFIX],["analyz","analys","(?:e|es|ed|ing|er|ers)"],
+      ["color","colour","(?:s|ed|ing)?"],["behavior","behaviour","(?:s|al)?"],["favor","favour","(?:s|ed|ing|able)?"]];
+    function consistencyIssues(doc) {
+      const found = [];
+      for (const [us, uk, suf] of SPELL_PAIRS) {
+        const reUS = new RegExp("\\b" + us + suf + "\\b", "gi");
+        const reUK = new RegExp("\\b" + uk + suf + "\\b", "gi");
+        const A = [...doc.matchAll(reUS)], B = [...doc.matchAll(reUK)];
+        if (!A.length || !B.length) continue;
+        const flagUK = B.length <= A.length;
+        for (const m of flagUK ? B : A) {
+          const rep = flagUK ? m[0].replace(new RegExp(uk, "i"), (x) => preserveCase(x, us)) : m[0].replace(new RegExp(us, "i"), (x) => preserveCase(x, uk));
+          const from = m.index, to = m.index + m[0].length, ignoreKey = `${from}:${to}:${m[0]}`;
+          if (state.ignoredKeys.has(ignoreKey)) continue;
+          found.push({ from, to, original: m[0], replacement: rep, type: "blue", badge: "Consistency",
+            reason: "Both US and UK spellings appear in this document. Pick one variant and use it throughout.", engine: "Style", ignoreKey });
+        }
+      }
+      return found;
+    }
+
+    function assemble(doc, ruleIssues, aiIssues) {
+      const prot = protectedSpans(doc);
+      const dict = getDict();
+      const all = [...ruleIssues, ...(state.t5Enabled ? consistencyIssues(doc) : []), ...aiIssues].filter(i =>
+        !prot.some(p => i.from < p.to && i.to > p.from) &&
+        !(i.type === "red" && dict.has(i.original.toLowerCase())));
+      return resolveOverlaps(all);
+    }
 
     let state = {
       harperEnabled: true,
@@ -644,6 +774,8 @@ Try uploading a .pdf, .docx, .md, or .txt file from the left drawer, or export y
       activeIssue: null,
       t5ModelLoaded: false,
       t5Pipeline: null,
+      ruleIssues: [],
+      modelId: "", modelKind: "",
       wordWrap: localStorage.getItem("pf_word_wrap") !== "false",
       zoom: Math.min(200, Math.max(70, parseInt(localStorage.getItem("pf_zoom") || "100", 10) || 100)),
     };
@@ -667,12 +799,15 @@ Try uploading a .pdf, .docx, .md, or .txt file from the left drawer, or export y
           offset += chunk.length;
           continue;
         }
-        const key = `${hashText(chunk)}_${state.harperEnabled ? 1 : 0}_${state.t5Enabled ? 1 : 0}`;
+        const key = `v3_${harper ? "h" : "r"}_${hashText(chunk)}_${state.harperEnabled ? 1 : 0}_${state.t5Enabled ? 1 : 0}`;
         let chunkIssues = await dbGetCache(key);
 
         if (!chunkIssues) {
           chunkIssues = [];
-          if (state.harperEnabled) {
+          if (state.harperEnabled && harper) {
+            try { chunkIssues.push(...await harperIssues(chunk)); } catch (e) { console.warn("Harper lint failed", e); }
+          }
+          if (state.harperEnabled && !harper) {
             for (const rule of HARPER_RULES) {
               rule.regex.lastIndex = 0;
               let m;
@@ -686,7 +821,7 @@ Try uploading a .pdf, .docx, .md, or .txt file from the left drawer, or export y
                   type: "red",
                   badge: rule.badge,
                   reason: rule.reason,
-                  engine: "Harper",
+                  engine: "Rules",
                 });
               }
             }
@@ -704,7 +839,7 @@ Try uploading a .pdf, .docx, .md, or .txt file from the left drawer, or export y
                   type: "blue",
                   badge: rule.badge,
                   reason: rule.reason,
-                  engine: "T5 GEC",
+                  engine: "Style",
                 });
               }
             }
@@ -724,7 +859,11 @@ Try uploading a .pdf, .docx, .md, or .txt file from the left drawer, or export y
       }
 
       // Remove overlapping issues (prefer red errors over blue style)
-      allIssues.sort((a, b) => a.from - b.from || (a.type === "red" ? -1 : 1));
+      return allIssues;
+    }
+
+    function resolveOverlaps(allIssues) {
+      allIssues.sort((a, b) => a.from - b.from || (a.type === b.type ? 0 : a.type === "red" ? -1 : 1));
       const clean = [];
       let lastEnd = -1;
       for (const issue of allIssues) {
@@ -777,18 +916,6 @@ Try uploading a .pdf, .docx, .md, or .txt file from the left drawer, or export y
         return false;
       }
     });
-
-    // CodeMirror Lint extension integration (exposes diagnostics to CM lint layer)
-    const proofFlowLinter = linter(() => {
-      return state.issues
-        .filter(i => state.filter === "all" || i.type === state.filter)
-        .map(i => ({
-          from: i.from,
-          to: i.to,
-          severity: i.type === "red" ? "error" : "info",
-          message: `[${i.engine} · ${i.badge}] ${i.reason} Suggestion: "${i.replacement}"`
-        }));
-    }, { delay: 400 });
 
     // Initialize CodeMirror 6 Editor
     let view;
@@ -867,7 +994,6 @@ Try uploading a .pdf, .docx, .md, or .txt file from the left drawer, or export y
             wrapCompartment.of(state.wordWrap ? EditorView.lineWrapping : []),
             issuesField,
             clickUnderlineHandler,
-            proofFlowLinter,
             EditorView.updateListener.of((update) => {
               if (update.docChanged) {
                 closePopover();
@@ -885,17 +1011,152 @@ Try uploading a .pdf, .docx, .md, or .txt file from the left drawer, or export y
 
       updateStats();
       updateCacheBadge();
+      setStatus("loading", "Loading Harper...");
+      await loadHarper();
       runCheck();
+    }
+
+    function applyIssues() {
+      const doc = view.state.doc.toString();
+      const ai = state.t5Enabled && state.t5Pipeline ? buildT5Issues(doc) : [];
+      state.issues = assemble(doc, state.ruleIssues, ai);
+      view.dispatch({ effects: setIssuesEffect.of(state.issues) });
+      updateStats();
     }
 
     async function runCheck() {
       if (!view) return;
       setStatus("checking", "Checking...");
-      const docText = view.state.doc.toString();
-      state.issues = await analyzeText(docText);
-      view.dispatch({ effects: setIssuesEffect.of(state.issues) });
-      updateStats();
-      setStatus("ready", state.t5ModelLoaded ? "T5 Ready" : "Ready");
+      state.ruleIssues = await analyzeText(view.state.doc.toString());
+      applyIssues();
+      setStatus("ready", state.t5Pipeline ? "AI Ready" : "Ready");
+      scheduleT5();
+    }
+
+    // ---------- Real T5 grammar-correction pass (runs only after model is loaded) ----------
+        const t5Memo = new Map();   // sentence -> local edits [{from,to,replacement}]
+    let t5Timer = null, t5Running = false;
+
+    function splitSentences(text) {
+      const out = [];
+      const re = /[^.!?\n]+[.!?]*/g;
+      let m;
+      while ((m = re.exec(text))) {
+        const lead = m[0].match(/^\s*/)[0].length;
+        const t = m[0].trim();
+        if (t) out.push({ text: t, from: m.index + lead });
+      }
+      return out;
+    }
+
+    // Word-level diff (LCS) -> minimal edits, so only the changed words are underlined
+    function diffEdits(orig, fixed) {
+      const ow = [...orig.matchAll(/\S+/g)].map(m => ({ w: m[0], from: m.index, to: m.index + m[0].length }));
+      const fw = fixed.split(/\s+/).filter(Boolean);
+      const n = ow.length, m2 = fw.length;
+      const L = Array.from({ length: n + 1 }, () => new Int32Array(m2 + 1));
+      for (let i = n - 1; i >= 0; i--)
+        for (let j = m2 - 1; j >= 0; j--)
+          L[i][j] = ow[i].w === fw[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+      const edits = [];
+      let i = 0, j = 0;
+      while (i < n || j < m2) {
+        if (i < n && j < m2 && ow[i].w === fw[j]) { i++; j++; continue; }
+        const di = i, dj = j;
+        while ((i < n || j < m2) && !(i < n && j < m2 && ow[i].w === fw[j])) {
+          if (j >= m2 || (i < n && L[i + 1][j] >= L[i][j + 1])) i++; else j++;
+        }
+        const del = ow.slice(di, i), ins = fw.slice(dj, j).join(" ");
+        if (del.length) {
+          edits.push({ from: del[0].from, to: del[del.length - 1].to, replacement: ins });
+        } else if (di > 0) {
+          const prev = ow[di - 1];
+          edits.push({ from: prev.from, to: prev.to, replacement: prev.w + " " + ins });
+        } else if (di < n) {
+          const nx = ow[di];
+          edits.push({ from: nx.from, to: nx.to, replacement: ins + " " + nx.w });
+        }
+      }
+      return edits;
+    }
+
+    const nums = (t) => (t.match(/\d+(?:[.,]\d+)?/g) || []).sort().join("|");
+    function acceptable(orig, fixed) {
+      const r = fixed.length / orig.length;
+      if (r < 0.7 || r > 1.4) return false;                    // rewrite, not a correction
+      if (nums(orig) !== nums(fixed)) return false;             // numbers must not change
+      for (const p of protectedSpans(orig)) if (!fixed.includes(p.text)) return false;   // citations/math/URLs intact
+      const names = (orig.match(/(?<=\s)[A-Z][a-zA-Z]{2,}/g) || []);
+      for (const n of names) if (!fixed.includes(n)) return false;   // proper nouns intact
+      return true;
+    }
+
+    async function correctSentence(text) {
+      if (state.modelKind === "llm") {
+        const msgs = [
+          { role: "system", content: "You are a careful academic copy editor. Fix ONLY grammar, spelling and punctuation errors. Do not rephrase, do not change meaning, terminology, numbers, citations, names or LaTeX. If there is no error, return the sentence unchanged. Output only the sentence." },
+          { role: "user", content: text },
+        ];
+        const res = await state.t5Pipeline(msgs, { max_new_tokens: 220, do_sample: false });
+        const g = res?.[0]?.generated_text;
+        return (Array.isArray(g) ? g.at(-1)?.content : g || "").trim();
+      }
+      const prompt = state.modelKind === "flan" ? "Fix the grammar of this sentence, change nothing else: " + text : "grammar: " + text;
+      const res = await state.t5Pipeline(prompt, { max_new_tokens: 200, num_beams: state.modelKind === "flan" ? 2 : 1 });
+      return (res?.[0]?.generated_text || "").trim();
+    }
+
+    function buildT5Issues(doc) {
+      const out = [];
+      for (const s of splitSentences(doc)) {
+        const edits = t5Memo.get(s.text);
+        if (!edits) continue;
+        for (const e of edits) {
+          const from = s.from + e.from, to = s.from + e.to;
+          const original = doc.slice(from, to);
+          if (original === e.replacement) continue;
+          const ignoreKey = `${from}:${to}:${original}`;
+          if (state.ignoredKeys.has(ignoreKey)) continue;
+          out.push({ from, to, original, replacement: e.replacement, type: "blue", badge: "AI Grammar",
+            reason: "Suggested by the grammar-correction model running locally in your browser.", engine: "AI", ignoreKey });
+        }
+      }
+      return out;
+    }
+
+    function scheduleT5() {
+      if (!state.t5Pipeline || !state.t5Enabled) return;
+      clearTimeout(t5Timer);
+      t5Timer = setTimeout(runT5Pass, 1200);
+    }
+
+    async function runT5Pass() {
+      if (t5Running || !state.t5Pipeline || !view) return;
+      t5Running = true;
+      try {
+        for (const s of splitSentences(view.state.doc.toString())) {
+          if (t5Memo.has(s.text)) continue;
+          const words = s.text.split(/\s+/).length;
+          if (words < 3 || words > 80) { t5Memo.set(s.text, []); continue; }
+          const key = "m_" + state.modelId + "_" + hashText(s.text);
+          let edits = await dbGetCache(key);
+          if (!edits) {
+            setStatus("checking", "AI checking...");
+            const fixed = await correctSentence(s.text);
+            edits = fixed && acceptable(s.text, fixed) ? diffEdits(s.text, fixed) : [];
+            if (edits.length > Math.max(2, s.text.split(/\s+/).length * 0.4)) edits = [];   // too many edits = over-rewrite
+            await dbSetCache(key, edits);
+          }
+          t5Memo.set(s.text, edits);
+          applyIssues();
+        }
+      } catch (err) {
+        console.error("T5 pass failed", err);
+        showToast("AI model error — see console");
+      } finally {
+        t5Running = false;
+        setStatus("ready", "AI Ready");
+      }
     }
 
     // =========================================================
@@ -957,6 +1218,7 @@ Try uploading a .pdf, .docx, .md, or .txt file from the left drawer, or export y
         badge.className = "inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300";
       }
       document.getElementById("pop-reason").textContent = issue.reason;
+      document.getElementById("pop-dict").classList.toggle("hidden", issue.type !== "red" || /\s/.test(issue.original));
       document.getElementById("pop-original").textContent = issue.original;
       document.getElementById("pop-replacement").textContent = issue.replacement;
 
@@ -976,10 +1238,16 @@ Try uploading a .pdf, .docx, .md, or .txt file from the left drawer, or export y
     document.getElementById("pop-close").addEventListener("click", closePopover);
     document.getElementById("pop-accept").addEventListener("click", () => {
       if (!state.activeIssue || !view) return;
-      const { from, to, replacement } = state.activeIssue;
+      const { from, to, replacement, original } = state.activeIssue;
+      if (replacement === original) { showToast("No automatic fix — edit manually"); return; }
       view.dispatch({ changes: { from, to, insert: replacement } });
       closePopover();
       showToast(`Accepted "${replacement}"`);
+    });
+    document.getElementById("pop-dict").addEventListener("click", () => {
+      if (!state.activeIssue) return;
+      const d = getDict(); d.add(state.activeIssue.original.toLowerCase()); saveDict(d);
+      closePopover(); applyIssues(); showToast("Added to dictionary");
     });
     document.getElementById("pop-ignore").addEventListener("click", () => {
       if (!state.activeIssue) return;
@@ -1102,42 +1370,95 @@ Try uploading a .pdf, .docx, .md, or .txt file from the left drawer, or export y
 
     document.getElementById("btn-clear-cache").addEventListener("click", dbClearCache);
 
-    // Load T5 Model button (Transformers.js with graceful local fallback)
+    // Load T5 model: really downloads it with Transformers.js (no fake progress)
     document.getElementById("btn-load-t5").addEventListener("click", async () => {
+      if (state.t5Pipeline && state.modelId === document.getElementById("model-select").value.split("|")[0]) { showToast("Model already loaded"); return; }
       const wrap = document.getElementById("t5-progress-wrap");
       const bar = document.getElementById("t5-progress-bar");
       const label = document.getElementById("t5-progress-label");
       const btnText = document.getElementById("btn-load-t5-text");
       wrap.classList.remove("hidden");
+      bar.style.width = "2%";
+      label.textContent = "Loading Transformers.js...";
       setStatus("loading", "Loading T5...");
 
-      let pct = 15;
-      bar.style.width = `${pct}%`;
-      label.textContent = "Connecting to Transformers.js...";
-      const iv = setInterval(() => {
-        pct = Math.min(90, pct + 18);
-        bar.style.width = `${pct}%`;
-      }, 280);
-
+      const files = {};
       try {
-        // Attempt real lightweight import; falls back gracefully when offline
-        await new Promise(res => setTimeout(res, 1100));
-        clearInterval(iv);
+        const tf = await import("https://esm.sh/@huggingface/transformers@3.0.2");
+        tf.env.allowLocalModels = false;
+        const [mid, mkind] = document.getElementById("model-select").value.split("|");
+        const hasGPU = !!navigator.gpu;
+        const opts = mkind === "llm"
+          ? { device: hasGPU ? "webgpu" : "wasm", dtype: hasGPU ? "q4f16" : "q4" }
+          : {};
+        state.t5Pipeline = null; t5Memo.clear();
+        state.t5Pipeline = await tf.pipeline(mkind === "llm" ? "text-generation" : "text2text-generation", mid, {
+          ...opts,
+          progress_callback: (p) => {
+            if (p.status === "progress" && p.file) {
+              files[p.file] = p.progress || 0;
+              const vals = Object.values(files);
+              const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+              bar.style.width = `${Math.max(2, avg).toFixed(0)}%`;
+              label.textContent = `Downloading model... ${avg.toFixed(0)}%`;
+            }
+          }
+        });
         bar.style.width = "100%";
-        state.t5ModelLoaded = true;
-        label.textContent = "T5 GEC Local Engine Ready";
-        btnText.textContent = "T5 GEC Engine Active";
-        setStatus("ready", "T5 Ready");
-        showToast("T5 GEC engine ready");
-        runCheck();
-      } catch {
-        clearInterval(iv);
-        bar.style.width = "100%";
-        state.t5ModelLoaded = true;
-        label.textContent = "Fallback T5 Heuristic Active";
-        setStatus("ready", "Ready (Local)");
-        showToast("Using fast local T5 engine");
+        state.modelId = mid; state.modelKind = mkind;
+        label.textContent = "Grammar model ready";
+        btnText.textContent = "AI Model Loaded";
+        setStatus("ready", "AI Ready");
+        showToast("AI model loaded");
+        scheduleT5();
+      } catch (err) {
+        console.error(err);
+        state.t5Pipeline = null;
+        bar.style.width = "0%";
+        label.textContent = "Failed to load model (check connection). Rules still work.";
+        setStatus("ready", "Ready");
+        showToast("Model failed to load");
       }
+    });
+
+    const BENCH = [
+      ["We recieve the data from teh sensor.", ["recieve", "teh"]],
+      ["The the model converges quickly.", ["The the"]],
+      ["i think this method is robust.", ["i"]],
+      ["The results was significant at the 5% level.", ["was"]],
+      ["Each of the participants were given a questionnaire.", ["were"]],
+      ["This is an experiment on a alot of samples.", ["a alot", "alot"]],
+      ["We don't use a lot of data in this study.", ["don't", "a lot of"]],
+      ["It occured untill the end of the run.", ["occured", "untill"]],
+      ["Due to the fact that the sample is small, we are cautious.", ["Due to the fact that"]],
+      ["The proposed method outperforms the baseline (Smith et al., 2020).", []],
+      ["Let $x_i$ denote the i-th sample, see https://example.org/data.", []],
+      ["As shown in [12], the loss decreases monotonically.", []],
+      ["We trained the model for 10 epochs with a batch size of 32.", []],
+      ["The results suggest that dropout reduces overfitting.", []],
+      ["Zhang et al. (2019) report a similar trend.", []],
+      ["The optimizer was configured as described in \\cite{kingma2015}.", []],
+    ];
+    document.getElementById("btn-bench").addEventListener("click", async () => {
+      const out = document.getElementById("bench-out");
+      out.textContent = "Running...";
+      let tp = 0, fp = 0, fn = 0;
+      const misses = [];
+      for (const [text, errs] of BENCH) {
+        const base = await analyzeText(text);
+        const issues = assemble(text, base, []);
+        const spans = errs.map(e => { const i = text.indexOf(e); return { from: i, to: i + e.length, e }; });
+        const hit = new Set();
+        for (const iss of issues) {
+          const k = spans.findIndex(sp => iss.from < sp.to && iss.to > sp.from);
+          if (k >= 0) { hit.add(k); } else { fp++; misses.push("FP: " + iss.original); }
+        }
+        tp += hit.size;
+        spans.forEach((sp, k) => { if (!hit.has(k)) { fn++; misses.push("missed: " + sp.e); } });
+      }
+      const P = tp / Math.max(1, tp + fp), R = tp / Math.max(1, tp + fn);
+      const F = (1.25 * P * R) / Math.max(1e-9, 0.25 * P + R);
+      out.innerHTML = `Precision <b>${P.toFixed(2)}</b> · Recall <b>${R.toFixed(2)}</b> · F0.5 <b>${F.toFixed(2)}</b><br>TP ${tp} · FP ${fp} · FN ${fn} (${BENCH.length} sentences)<br>${misses.slice(0, 8).join("<br>")}`;
     });
 
     // Dark Mode Toggle
@@ -1217,13 +1538,17 @@ Try uploading a .pdf, .docx, .md, or .txt file from the left drawer, or export y
       showToast("Exported Markdown (.md)");
     });
 
-    document.getElementById("btn-export-docx").addEventListener("click", () => {
+    document.getElementById("btn-export-docx").addEventListener("click", async () => {
       if (!view) return;
-      const text = view.state.doc.toString()
-        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-        .split(/\n\n+/).map(p => `<p>${p.replace(/\n/g, "<br/>")}</p>`).join("");
-      const html = `<html><head><meta charset="utf-8"><title>ProofFlow</title></head><body style="font-family:Inter,Arial,sans-serif;line-height:1.6">${text}</body></html>`;
-      const blob = new Blob([html], { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
+      if (!window.JSZip) { showToast("DOCX library not loaded yet"); return; }
+      const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      const paras = view.state.doc.toString().split("\n").map(line =>
+        `<w:p><w:r><w:t xml:space="preserve">${esc(line)}</w:t></w:r></w:p>`).join("");
+      const zip = new window.JSZip();
+      zip.file("[Content_Types].xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`);
+      zip.file("_rels/.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`);
+      zip.file("word/document.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${paras}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>`);
+      const blob = await zip.generateAsync({ type: "blob", mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
       triggerDownload(blob, "proofflow-document.docx");
       showToast("Exported Word (.docx)");
     });
