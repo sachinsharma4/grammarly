@@ -298,10 +298,25 @@
           <!-- Load T5 Model Button & Progress -->
           <div class="space-y-2">
             <select id="model-select" class="w-full py-2 px-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-medium">
-              <option value="visheratin/t5-efficient-mini-grammar-correction|t5">Fast · T5-mini GEC (~100 MB)</option>
-              <option value="Xenova/flan-t5-base|flan">Balanced · Flan-T5-base (~250 MB+)</option>
-              <option value="onnx-community/Qwen2.5-1.5B-Instruct|llm">Best · Qwen2.5-1.5B (~1 GB, WebGPU)</option>
+              <option value="tiny">T5-tiny GEC · fast (~30 MB)</option>
+              <option value="t5base">T5-base GEC (vennify) · balanced (~250 MB)</option>
+              <option value="gs-small">Grammar Synthesis small (pszemraj)</option>
+              <option value="gs-large">Grammar Synthesis large · flan-t5-large (~690 MB)</option>
+              <option value="coedit">CoEdIT large (Grammarly) · (~780 MB)</option>
+              <option value="flan">Flan-T5-base · generic, experimental</option>
+              <option value="qwen">Qwen2.5-1.5B Instruct · WebGPU (~1 GB)</option>
+              <option value="custom">Custom Hugging Face model…</option>
             </select>
+            <div id="custom-model-box" class="hidden space-y-1.5">
+              <input id="custom-model-id" placeholder="user/model-with-onnx-folder" class="w-full py-2 px-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs" />
+              <select id="custom-prompt" class="w-full py-2 px-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs">
+                <option value="grammar: ">Prompt prefix: "grammar: " (T5 GEC)</option>
+                <option value="gec: ">Prompt prefix: "gec: " (Gramformer)</option>
+                <option value="Fix grammatical errors in this sentence: ">CoEdIT instruction</option>
+                <option value="">No prefix (Grammar Synthesis)</option>
+              </select>
+            </div>
+            <p id="model-note" class="text-[11px] text-slate-500 dark:text-slate-400 leading-snug"></p>
             <button id="btn-load-t5" class="w-full py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white text-xs font-semibold flex items-center justify-center gap-2 transition shadow-sm">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/>
@@ -668,27 +683,43 @@ Try uploading a .pdf, .docx, .md, or .txt file from the left drawer, or export y
 
     // ---------- Harper (real grammar engine, WASM). Falls back to regex rules if it cannot load ----------
     let harper = null;
+    // Pinned to harper.js 2.4.0: dist/index.js (LocalLinter) + dist/binaryInlined.js (WASM embedded).
+    // Both come from the SAME folder,
+    // so they are guaranteed to be the same version. esm.sh is only a fallback.
+    const HARPER_BASE = "https://unpkg.com/harper.js@2.4.0/dist/";
     async function loadHarper() {
-      try {
-        const mod = await Promise.race([
-          import("https://esm.sh/harper.js"),
-          new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 20000)),
-        ]);
-        const bin = mod.binaryInlined || mod.binary;
-        const l = new mod.LocalLinter({ binary: bin });
-        await l.setup();
-        harper = l;
-        showToast("Harper engine ready");
-      } catch (err) {
-        console.warn("Harper unavailable, using fallback rules", err);
-        harper = null;
-        showToast("Harper unavailable — using basic rules");
+      const attempts = [
+        async () => {
+          const [main, bin] = await Promise.all([import(HARPER_BASE + "index.js"), import(HARPER_BASE + "binaryInlined.js")]);
+          return [main, bin.binaryInlined ?? bin.default ?? Object.values(bin)[0]];
+        },
+        async () => {
+          const [main, bin] = await Promise.all([import("https://esm.sh/harper.js@2.4.0"), import(HARPER_BASE + "binaryInlined.js")]);
+          return [main, bin.binaryInlined ?? bin.default ?? main.binaryInlined ?? Object.values(bin)[0]];
+        },
+      ];
+      for (const attempt of attempts) {
+        try {
+          const [mod, binary] = await Promise.race([
+            attempt(),
+            new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 25000)),
+          ]);
+          const l = new mod.LocalLinter({ binary });
+          await l.setup();
+          harper = l;
+          showToast("Harper 2.4.0 ready");
+          return;
+        } catch (err) {
+          console.warn("Harper load attempt failed", err);
+        }
       }
+      harper = null;
+      showToast("Harper unavailable — using basic rules");
     }
 
     async function harperIssues(chunk) {
       const out = [];
-      const lints = await harper.lint(chunk);
+      const lints = await harper.lint(chunk, { language: "plaintext" });
       for (const l of lints) {
         const sp = l.span();
         const from = sp.start, to = sp.end;
@@ -775,6 +806,7 @@ Try uploading a .pdf, .docx, .md, or .txt file from the left drawer, or export y
       t5ModelLoaded: false,
       t5Pipeline: null,
       ruleIssues: [],
+      modelPrefix: "",
       modelId: "", modelKind: "",
       wordWrap: localStorage.getItem("pf_word_wrap") !== "false",
       zoom: Math.min(200, Math.max(70, parseInt(localStorage.getItem("pf_zoom") || "100", 10) || 100)),
@@ -1091,6 +1123,41 @@ Try uploading a .pdf, .docx, .md, or .txt file from the left drawer, or export y
       return true;
     }
 
+    const TF_VERSIONS = ["3.7.0", "3.5.0", "3.0.2"];   // newest first; older ONNX exports need a recent onnxruntime
+    const MODELS = {
+      tiny:     { id: "rabden/t5-tiny-gec-hone", kind: "t5", dtype: "q8", prefix: "",
+                  note: "Tiny T5 grammar model. Very fast, limited accuracy." },
+      t5base:   { id: "Xenova/t5-base-grammar-correction", kind: "t5", prefix: "grammar: ",
+                  note: "vennify T5-base GEC. If it fails with 'unsupported model IR version', the page needs a newer Transformers.js." },
+      "gs-small": { id: "Xenova/grammar-synthesis-small", kind: "t5", prefix: "",
+                  note: "pszemraj Grammar Synthesis (small). Also fixes punctuation and spelling." },
+      "gs-large": { id: "MOTU01/gwishy-deep-pro", kind: "t5", dtype: "q4", prefix: "",
+                  note: "pszemraj flan-t5-large-grammar-synthesis, 4-bit conversion by a third party (MOTU01). Best quality of the T5 options, large download." },
+      coedit:   { id: "rabden/coedit-large-onnx", kind: "t5", dtype: "q8", prefix: "Fix grammatical errors in this sentence: ",
+                  note: "Grammarly CoEdIT-large, int8 export by a third party (rabden). Licence CC-BY-NC-4.0: non-commercial use only." },
+      flan:     { id: "Xenova/flan-t5-base", kind: "t5", prefix: "Fix the grammar of this sentence, change nothing else: ",
+                  note: "Generic instruction model, not trained for grammar correction. Expect misses and odd edits." },
+      qwen:     { id: "onnx-community/Qwen2.5-1.5B-Instruct", kind: "llm",
+                  note: "Instruction LLM. Needs WebGPU for acceptable speed." },
+    };
+    function currentModelSpec() {
+      const key = document.getElementById("model-select").value;
+      if (key === "custom") {
+        const id = document.getElementById("custom-model-id").value.trim();
+        return id ? { key, id, kind: "t5", prefix: document.getElementById("custom-prompt").value } : null;
+      }
+      return { key, ...MODELS[key] };
+    }
+    function refreshModelNote() {
+      const key = document.getElementById("model-select").value;
+      document.getElementById("custom-model-box").classList.toggle("hidden", key !== "custom");
+      document.getElementById("model-note").textContent = key === "custom"
+        ? "Needs a Transformers.js-style repo (ONNX files inside an onnx/ folder). No Gramformer export was found, but you can try your own."
+        : MODELS[key].note;
+    }
+    document.getElementById("model-select").addEventListener("change", refreshModelNote);
+    refreshModelNote();
+
     async function correctSentence(text) {
       if (state.modelKind === "llm") {
         const msgs = [
@@ -1101,8 +1168,7 @@ Try uploading a .pdf, .docx, .md, or .txt file from the left drawer, or export y
         const g = res?.[0]?.generated_text;
         return (Array.isArray(g) ? g.at(-1)?.content : g || "").trim();
       }
-      const prompt = state.modelKind === "flan" ? "Fix the grammar of this sentence, change nothing else: " + text : "grammar: " + text;
-      const res = await state.t5Pipeline(prompt, { max_new_tokens: 200, num_beams: state.modelKind === "flan" ? 2 : 1 });
+      const res = await state.t5Pipeline((state.modelPrefix || "") + text, { max_new_tokens: 200, num_beams: 1, do_sample: false });
       return (res?.[0]?.generated_text || "").trim();
     }
 
@@ -1150,6 +1216,8 @@ Try uploading a .pdf, .docx, .md, or .txt file from the left drawer, or export y
           t5Memo.set(s.text, edits);
           applyIssues();
         }
+        // Text edited while a long pass was running? Pick up the new sentences.
+        if (splitSentences(view.state.doc.toString()).some(x => !t5Memo.has(x.text))) setTimeout(scheduleT5, 300);
       } catch (err) {
         console.error("T5 pass failed", err);
         showToast("AI model error — see console");
@@ -1372,7 +1440,9 @@ Try uploading a .pdf, .docx, .md, or .txt file from the left drawer, or export y
 
     // Load T5 model: really downloads it with Transformers.js (no fake progress)
     document.getElementById("btn-load-t5").addEventListener("click", async () => {
-      if (state.t5Pipeline && state.modelId === document.getElementById("model-select").value.split("|")[0]) { showToast("Model already loaded"); return; }
+      const spec = currentModelSpec();
+      if (!spec) { showToast("Enter a model ID first"); return; }
+      if (state.t5Pipeline && state.modelId === spec.id) { showToast("Model already loaded"); return; }
       const wrap = document.getElementById("t5-progress-wrap");
       const bar = document.getElementById("t5-progress-bar");
       const label = document.getElementById("t5-progress-label");
@@ -1384,13 +1454,18 @@ Try uploading a .pdf, .docx, .md, or .txt file from the left drawer, or export y
 
       const files = {};
       try {
-        const tf = await import("https://esm.sh/@huggingface/transformers@3.0.2");
+        let tf = null, tfErr = null;
+        for (const v of TF_VERSIONS) {
+          try { tf = await import(`https://esm.sh/@huggingface/transformers@${v}`); break; }
+          catch (e) { tfErr = e; console.warn("Transformers.js " + v + " failed to import", e); }
+        }
+        if (!tf) throw tfErr;
         tf.env.allowLocalModels = false;
-        const [mid, mkind] = document.getElementById("model-select").value.split("|");
+        const mid = spec.id, mkind = spec.kind;
         const hasGPU = !!navigator.gpu;
         const opts = mkind === "llm"
           ? { device: hasGPU ? "webgpu" : "wasm", dtype: hasGPU ? "q4f16" : "q4" }
-          : {};
+          : (spec.dtype ? { dtype: spec.dtype } : {});
         state.t5Pipeline = null; t5Memo.clear();
         state.t5Pipeline = await tf.pipeline(mkind === "llm" ? "text-generation" : "text2text-generation", mid, {
           ...opts,
@@ -1405,7 +1480,7 @@ Try uploading a .pdf, .docx, .md, or .txt file from the left drawer, or export y
           }
         });
         bar.style.width = "100%";
-        state.modelId = mid; state.modelKind = mkind;
+        state.modelId = mid; state.modelKind = mkind; state.modelPrefix = spec.prefix || "";
         label.textContent = "Grammar model ready";
         btnText.textContent = "AI Model Loaded";
         setStatus("ready", "AI Ready");
@@ -1415,7 +1490,7 @@ Try uploading a .pdf, .docx, .md, or .txt file from the left drawer, or export y
         console.error(err);
         state.t5Pipeline = null;
         bar.style.width = "0%";
-        label.textContent = "Failed to load model (check connection). Rules still work.";
+        label.textContent = "Failed to load: " + (String(err && err.message || err).slice(0, 140)) + " — rules still work.";
         setStatus("ready", "Ready");
         showToast("Model failed to load");
       }
